@@ -8926,7 +8926,7 @@
 																	flex-shrink: 0;
 																"
 																><!--$--><a
-																	aria-label="Work(06)"
+																	aria-label="Work"
 																	href="index.html"
 																	data-framer-page-link-current="true"
 																	style="
@@ -8977,7 +8977,7 @@
 																				white-space: pre;
 																				justify-self: start;
 																			"
-																			>Work(06)</span
+																			>Work</span
 																		><span
 																			aria-hidden="true"
 																			style="
@@ -8988,7 +8988,7 @@
 																				white-space: pre;
 																				justify-self: start;
 																			"
-																			>Work(06)</span
+																			>Work</span
 																		><span
 																			aria-hidden="true"
 																			style="
@@ -25424,7 +25424,12 @@
 
       for (var r = 2; r < 4; r++) {
         var row = grid.children[r];
-        while (row.children.length < chars.length && row.children.length > 0) {
+        if (!row.children.length) continue;
+
+        while (row.children.length > chars.length) {
+          row.removeChild(row.lastChild);
+        }
+        while (row.children.length < chars.length) {
           row.appendChild(row.children[row.children.length - 1].cloneNode(true));
         }
         var letterSpans = row.children;
@@ -25445,7 +25450,16 @@
         patchSplitTextElement(brandLinks[i], "Swrnymx7™");
       }
 
-      // 2. Replace mobile footer "GET TEMPLATE ↗" with "LET'S DESIGN TOGETHER"
+      // 2. Replace any mailto:jasper@freeland.com links hydrated from Framer JS
+      var mailLinks = document.querySelectorAll('a[href^="mailto:"]');
+      for (var m = 0; m < mailLinks.length; m++) {
+        var href = mailLinks[m].getAttribute("href") || "";
+        if (/freeland/i.test(href)) {
+          mailLinks[m].setAttribute("href", "mailto:me@swrnym.xyz");
+        }
+      }
+
+      // 3. Replace mobile footer "GET TEMPLATE ↗" with "LET'S DESIGN TOGETHER"
       var footerLeft = document.querySelectorAll(
         '.framer-Dk3GM .framer-1d2qlwj a, .framer-Dk3GM .framer-1d2qlwj p, a[aria-label*="Get Template" i]'
       );
@@ -25465,7 +25479,7 @@
         }
       }
 
-      // 3. Keep Selected Works anchored above About Me
+      // 4. Keep Selected Works anchored above About Me
       var swPortfolio = document.querySelector(".sw-portfolio");
       if (!swPortfolio) return;
 
