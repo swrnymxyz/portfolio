@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1"
+		/>
+		<meta
+			name="robots"
+			content="noindex, nofollow"
+		/>
+		<title>Swrnymx7 — Portfolio CMS</title>
+		<style>
+			:root {
+				--bg: #0e0e10;
+				--panel: #16161a;
+				--panel-2: #1e1e24;
+				--border: rgba(255, 255, 255, 0.1);
+				--text: #f4f4f6;
+				--muted: #94949e;
+				--accent: #ffffff;
+				--danger: #ff5c5c;
+				--success: #3ddc84;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+				font-family:
+					-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI",
+					sans-serif;
+				line-height: 1.5;
+			}
+			header {
+				position: sticky;
+				top: 0;
+				z-index: 50;
+				background: rgba(14, 14, 16, 0.88);
+				backdrop-filter: blur(14px);
+				border-bottom: 1px solid var(--border);
+				padding: 16px 24px;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+			}
+			header h1 {
+				margin: 0;
+				font-size: 16px;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+				align-items: center;
+			}
+			button,
+			.btn {
+				background: var(--panel-2);
+				color: var(--text);
+				border: 1px solid var(--border);
+				padding: 9px 14px;
+				border-radius: 8px;
+				font-size: 13px;
+				font-weight: 500;
+				cursor: pointer;
+				transition: 0.15s ease;
+				text-decoration: none;
+			}
+			button:hover,
+			.btn:hover {
+				background: #2a2a32;
+			}
+			button.primary {
+				background: var(--accent);
+				color: #0e0e10;
+				border-color: var(--accent);
+				font-weight: 600;
+			}
+			button.primary:hover {
+				opacity: 0.9;
+			}
+			button.danger {
+				color: var(--danger);
+			}
+			main {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 28px 20px 80px;
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+			}
+			.card {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				padding: 22px;
+			}
+			.card h2 {
+				margin: 0 0 16px;
+				font-size: 15px;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--muted);
+			}
+			.grid-2 {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 14px;
+			}
+			.grid-3 {
+				display: grid;
+				grid-template-columns: 1fr 1fr 1fr;
+				gap: 14px;
+			}
+			@media (max-width: 720px) {
+				.grid-2,
+				.grid-3 {
+					grid-template-columns: 1fr;
+				}
+			}
+			label {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				font-size: 12px;
+				color: var(--muted);
+				margin-bottom: 12px;
+			}
+			input,
+			textarea,
+			select {
+				width: 100%;
+				background: var(--panel-2);
+				border: 1px solid var(--border);
+				color: var(--text);
+				border-radius: 8px;
+				padding: 10px 12px;
+				font-size: 14px;
+				font-family: inherit;
+			}
+			textarea {
+				min-height: 84px;
+				resize: vertical;
+			}
+			.item-box {
+				background: var(--panel-2);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 14px;
+				margin-bottom: 12px;
+			}
+			.item-header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+				margin-bottom: 10px;
+			}
+			.thumb {
+				width: 56px;
+				height: 56px;
+				border-radius: 6px;
+				object-fit: cover;
+				background: #000;
+				border: 1px solid var(--border);
+			}
+			.row-flex {
+				display: flex;
+				gap: 12px;
+				align-items: center;
+			}
+			#status {
+				font-size: 13px;
+				padding: 10px 14px;
+				border-radius: 8px;
+				display: none;
+			}
+			#status.show {
+				display: block;
+			}
+			#status.ok {
+				background: rgba(61, 220, 132, 0.14);
+				color: var(--success);
+				border: 1px solid rgba(61, 220, 132, 0.3);
+			}
+			#status.err {
+				background: rgba(255, 92, 92, 0.14);
+				color: var(--danger);
+				border: 1px solid rgba(255, 92, 92, 0.3);
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>Swrnymx7™ Visual CMS</h1>
+			<div class="actions">
+				<a
+					class="btn"
+					href="/"
+					target="_blank"
+					>View Live Site ↗</a
+				>
+				<button
+					type="button"
+					onclick="downloadJson()"
+				>
+					Download content.json
+				</button>
+				<button
+					type="button"
+					class="primary"
+					onclick="publishToGitHub()"
+				>
+					Publish Live
+				</button>
+			</div>
+		</header>
+
+		<main>
+			<div id="status"></div>
+
+			<!-- GitHub Auto-Deploy Settings -->
+			<section class="card">
+				<h2>
+					1. GitHub Auto-Publish Connection (Saved Locally in Your
+					Browser)
+				</h2>
+				<div class="grid-3">
+					<label
+						>GitHub Username
+						<input
+							id="gh-owner"
+							placeholder="swrnymx7"
+						/>
+					</label>
+					<label
+						>Repository Name
+						<input
+							id="gh-repo"
+							placeholder="framersite"
+						/>
+					</label>
+					<label
+						>Branch
+						<input
+							id="gh-branch"
+							value="main"
+						/>
+					</label>
+				</div>
+				<label
+					>GitHub Personal Access Token (Fine-grained token with
+					Contents: Read &amp; Write)
+					<input
+						id="gh-token"
+						type="password"
+						placeholder="github_pat_..."
+					/>
+				</label>
+			</section>
+
+			<!-- Selected Works -->
+			<section class="card">
+				<div class="item-header">
+					<h2 style="margin: 0">
+						2. Selected Works (Portfolio Cards)
+					</h2>
+					<button
+						type="button"
+						onclick="addProject()"
+					>
+						+ Add Artwork
+					</button>
+				</div>
+				<div id="projects-list"></div>
+			</section>
+
+			<!-- About & Experience -->
+			<section class="card">
+				<h2>3. About Me &amp; Portrait</h2>
+				<div class="grid-2">
+					<label
+						>Section Heading
+						<input id="about-heading" />
+					</label>
+					<label
+						>Portrait Image Path (or upload new)
+						<div class="row-flex">
+							<input id="about-portrait" />
+							<input
+								type="file"
+								accept="image/*"
+								style="max-width: 190px"
+								onchange="
+									handleImageUpload(this, 'about-portrait')
+								"
+							/>
+						</div>
+					</label>
+				</div>
+				<label
+					>Bio Paragraph 1
+					<textarea id="about-p1"></textarea>
+				</label>
+				<label
+					>Bio Paragraph 2
+					<textarea id="about-p2"></textarea>
+				</label>
+
+				<div
+					class="item-header"
+					style="margin-top: 18px"
+				>
+					<h2 style="margin: 0">Experience Rows</h2>
+					<button
+						type="button"
+						onclick="addExperience()"
+					>
+						+ Add Role
+					</button>
+				</div>
+				<div id="exp-list"></div>
+			</section>
+
+			<!-- Contact & SEO -->
+			<section class="card">
+				<h2>4. Contact &amp; SEO</h2>
+				<div class="grid-2">
+					<label
+						>Contact Email
+						<input id="contact-email" />
+					</label>
+					<label
+						>Contact Button Text
+						<input id="contact-btn" />
+					</label>
+				</div>
+				<div id="socials-list"></div>
+				<div
+					class="grid-2"
+					style="margin-top: 12px"
+				>
+					<label
+						>Browser Tab / SEO Title
+						<input id="seo-title" />
+					</label>
+					<label
+						>Hero Subtitle
+						<input id="hero-sub" />
+					</label>
+				</div>
+				<label
+					>SEO Meta Description
+					<textarea id="seo-desc"></textarea>
+				</label>
+			</section>
+		</main>
+
+		<script>
+			let cmsData = null;
+			const pendingUploads = {}; // path -> base64 content
+
+			function setStatus(msg, isError) {
+				const el = document.getElementById("status");
+				el.textContent = msg;
+				el.className = "show " + (isError ? "err" : "ok");
+			}
+
+			function loadSavedGitHubConfig() {
+				["owner", "repo", "branch", "token"].forEach(k => {
+					const v = localStorage.getItem("sw_cms_" + k);
+					if (v) document.getElementById("gh-" + k).value = v;
+				});
+			}
+
+			function saveGitHubConfig() {
+				["owner", "repo", "branch", "token"].forEach(k => {
+					localStorage.setItem(
+						"sw_cms_" + k,
+						document.getElementById("gh-" + k).value.trim(),
+					);
+				});
+			}
+
+			async function init() {
+				loadSavedGitHubConfig();
+				try {
+					const res = await fetch("/content.json?v=" + Date.now());
+					cmsData = await res.json();
+					renderAll();
+				} catch (e) {
+					setStatus(
+						"Could not load content.json. Make sure you are running via a local server or live domain.",
+						true,
+					);
+				}
+			}
+
+			function renderAll() {
+				document.getElementById("seo-title").value =
+					cmsData.seo?.title || "";
+				document.getElementById("seo-desc").value =
+					cmsData.seo?.description || "";
+				document.getElementById("hero-sub").value =
+					cmsData.hero?.subtitle || "";
+				document.getElementById("about-heading").value =
+					cmsData.about?.heading || "";
+				document.getElementById("about-portrait").value =
+					cmsData.about?.portrait || "";
+				document.getElementById("about-p1").value =
+					cmsData.about?.paragraphs?.[0] || "";
+				document.getElementById("about-p2").value =
+					cmsData.about?.paragraphs?.[1] || "";
+				document.getElementById("contact-email").value =
+					cmsData.contact?.email || "";
+				document.getElementById("contact-btn").value =
+					cmsData.contact?.buttonText || "";
+
+				renderProjects();
+				renderExperience();
+				renderSocials();
+			}
+
+			function renderProjects() {
+				const wrap = document.getElementById("projects-list");
+				wrap.innerHTML = "";
+				(cmsData.projects || []).forEach((p, idx) => {
+					const div = document.createElement("div");
+					div.className = "item-box";
+					div.innerHTML = `
+          <div class="item-header">
+            <div class="row-flex">
+              <img class="thumb" src="${p.image}" onerror="this.style.opacity=0.2" />
+              <strong>#${idx + 1} ${p.title || "Untitled"}</strong>
+            </div>
+            <div class="actions">
+              <button type="button" onclick="moveProject(${idx}, -1)">↑</button>
+              <button type="button" onclick="moveProject(${idx}, 1)">↓</button>
+              <button type="button" class="danger" onclick="removeProject(${idx})">Delete</button>
+            </div>
+          </div>
+          <div class="grid-3">
+            <label>Artwork Title
+              <input value="${p.title || ""}" oninput="cmsData.projects[${idx}].title = this.value" />
+            </label>
+            <label>Layout Position
+              <select onchange="cmsData.projects[${idx}].pos = this.value">
+                <option value="pos-left" ${p.pos === "pos-left" ? "selected" : ""}>Left</option>
+                <option value="pos-right" ${p.pos === "pos-right" ? "selected" : ""}>Right</option>
+                <option value="pos-center" ${p.pos === "pos-center" ? "selected" : ""}>Center Wide</option>
+              </select>
+            </label>
+            <label>Image Path or Upload New
+              <input id="proj-img-${idx}" value="${p.image || ""}" oninput="cmsData.projects[${idx}].image = this.value" />
+            </label>
+          </div>
+          <input type="file" accept="image/*" onchange="handleProjectImageUpload(this, ${idx})" />
+        `;
+					wrap.appendChild(div);
+				});
+			}
+
+			function addProject() {
+				cmsData.projects.push({
+					title: "New Artwork",
+					image: "/images/",
+					pos: "pos-left",
+				});
+				renderProjects();
+			}
+
+			function removeProject(idx) {
+				cmsData.projects.splice(idx, 1);
+				renderProjects();
+			}
+
+			function moveProject(idx, dir) {
+				const target = idx + dir;
+				if (target < 0 || target >= cmsData.projects.length) return;
+				const tmp = cmsData.projects[idx];
+				cmsData.projects[idx] = cmsData.projects[target];
+				cmsData.projects[target] = tmp;
+				renderProjects();
+			}
+
+			function renderExperience() {
+				const wrap = document.getElementById("exp-list");
+				wrap.innerHTML = "";
+				(cmsData.about.experience || []).forEach((e, idx) => {
+					const div = document.createElement("div");
+					div.className = "item-box";
+					div.innerHTML = `
+          <div class="grid-3">
+            <label>Role
+              <input value="${e.role || ""}" oninput="cmsData.about.experience[${idx}].role = this.value" />
+            </label>
+            <label>Company / Club
+              <input value="${e.company || ""}" oninput="cmsData.about.experience[${idx}].company = this.value" />
+            </label>
+            <label>Period
+              <div class="row-flex">
+                <input value="${e.date || ""}" oninput="cmsData.about.experience[${idx}].date = this.value" />
+                <button type="button" class="danger" onclick="cmsData.about.experience.splice(${idx},1);renderExperience()">✕</button>
+              </div>
+            </label>
+          </div>
+        `;
+					wrap.appendChild(div);
+				});
+			}
+
+			function addExperience() {
+				cmsData.about.experience.push({
+					role: "Designer",
+					company: "Company",
+					date: "2026",
+				});
+				renderExperience();
+			}
+
+			function renderSocials() {
+				const wrap = document.getElementById("socials-list");
+				wrap.innerHTML = "";
+				(cmsData.contact.socials || []).forEach((s, idx) => {
+					const div = document.createElement("div");
+					div.className = "grid-2";
+					div.innerHTML = `
+          <label>Social Platform
+            <input value="${s.label || ""}" oninput="cmsData.contact.socials[${idx}].label = this.value" />
+          </label>
+          <label>Profile URL
+            <input value="${s.url || ""}" oninput="cmsData.contact.socials[${idx}].url = this.value" />
+          </label>
+        `;
+					wrap.appendChild(div);
+				});
+			}
+
+			function readFileAsBase64(file) {
+				return new Promise((resolve, reject) => {
+					const reader = new FileReader();
+					reader.onload = () => resolve(reader.result.split(",")[1]);
+					reader.onerror = reject;
+					reader.readAsDataURL(file);
+				});
+			}
+
+			async function handleProjectImageUpload(input, idx) {
+				const file = input.files[0];
+				if (!file) return;
+				const safeName = file.name.replace(/\s+/g, "-");
+				const repoPath = "images/" + safeName;
+				const b64 = await readFileAsBase64(file);
+				pendingUploads[repoPath] = b64;
+				cmsData.projects[idx].image = "/" + repoPath;
+				document.getElementById("proj-img-" + idx).value =
+					"/" + repoPath;
+				setStatus(
+					"Queued " +
+						repoPath +
+						" for upload. Click 'Publish Live' to push to GitHub.",
+					false,
+				);
+			}
+
+			async function handleImageUpload(input, targetInputId) {
+				const file = input.files[0];
+				if (!file) return;
+				const safeName = file.name.replace(/\s+/g, "-");
+				const repoPath = "images/" + safeName;
+				const b64 = await readFileAsBase64(file);
+				pendingUploads[repoPath] = b64;
+				document.getElementById(targetInputId).value = "/" + repoPath;
+				setStatus(
+					"Queued " +
+						repoPath +
+						" for upload. Click 'Publish Live' to push to GitHub.",
+					false,
+				);
+			}
+
+			function syncFormToData() {
+				cmsData.seo.title = document
+					.getElementById("seo-title")
+					.value.trim();
+				cmsData.seo.description = document
+					.getElementById("seo-desc")
+					.value.trim();
+				cmsData.hero.subtitle = document
+					.getElementById("hero-sub")
+					.value.trim();
+				cmsData.about.heading = document
+					.getElementById("about-heading")
+					.value.trim();
+				cmsData.about.portrait = document
+					.getElementById("about-portrait")
+					.value.trim();
+				cmsData.about.paragraphs = [
+					document.getElementById("about-p1").value.trim(),
+					document.getElementById("about-p2").value.trim(),
+				].filter(Boolean);
+				cmsData.contact.email = document
+					.getElementById("contact-email")
+					.value.trim();
+				cmsData.contact.buttonText = document
+					.getElementById("contact-btn")
+					.value.trim();
+			}
+
+			function downloadJson() {
+				syncFormToData();
+				const blob = new Blob([JSON.stringify(cmsData, null, 2)], {
+					type: "application/json",
+				});
+				const a = document.createElement("a");
+				a.href = URL.createObjectURL(blob);
+				a.download = "content.json";
+				a.click();
+			}
+
+			async function githubPutFile(
+				owner,
+				repo,
+				branch,
+				token,
+				path,
+				base64Content,
+				message,
+			) {
+				const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+				let sha = undefined;
+				const check = await fetch(`${apiUrl}?ref=${branch}`, {
+					headers: {
+						Authorization: `Bearer ${token}`,
+						Accept: "application/vnd.github+json",
+					},
+				});
+				if (check.ok) {
+					const existing = await check.json();
+					sha = existing.sha;
+				}
+
+				const res = await fetch(apiUrl, {
+					method: "PUT",
+					headers: {
+						Authorization: `Bearer ${token}`,
+						Accept: "application/vnd.github+json",
+						"Content-Type": "application/json",
+					},
+					body: JSON.stringify({
+						message,
+						content: base64Content,
+						branch,
+						sha,
+					}),
+				});
+				if (!res.ok) {
+					const err = await res.json();
+					throw new Error(err.message || "GitHub API error");
+				}
+			}
+
+			async function publishToGitHub() {
+				saveGitHubConfig();
+				syncFormToData();
+
+				const owner = document.getElementById("gh-owner").value.trim();
+				const repo = document.getElementById("gh-repo").value.trim();
+				const branch =
+					document.getElementById("gh-branch").value.trim() || "main";
+				const token = document.getElementById("gh-token").value.trim();
+
+				if (!owner || !repo || !token) {
+					setStatus(
+						"Fill in your GitHub Username, Repository Name, and Personal Access Token first.",
+						true,
+					);
+					return;
+				}
+
+				try {
+					setStatus("Publishing changes to GitHub...", false);
+
+					// 1. Upload any newly selected images
+					for (const [path, b64] of Object.entries(pendingUploads)) {
+						await githubPutFile(
+							owner,
+							repo,
+							branch,
+							token,
+							path,
+							b64,
+							"CMS: upload " + path,
+						);
+						delete pendingUploads[path];
+					}
+
+					// 2. Commit updated content.json
+					const jsonStr = JSON.stringify(cmsData, null, 2);
+					const jsonBase64 = btoa(
+						unescape(encodeURIComponent(jsonStr)),
+					);
+					await githubPutFile(
+						owner,
+						repo,
+						branch,
+						token,
+						"content.json",
+						jsonBase64,
+						"CMS: update site content",
+					);
+
+					setStatus(
+						"Published! Vercel will automatically update your live site in ~15–20 seconds.",
+						false,
+					);
+				} catch (err) {
+					setStatus("Publish failed: " + err.message, true);
+				}
+			}
+
+			init();
+		</script>
+	</body>
+</html>

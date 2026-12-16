@@ -8009,7 +8009,7 @@
 						rgb(17, 17, 17)
 					);
 				}
-			</>
+			</style>
 			<div
 				class="framer-tYCKK framer-1rfdvc3"
 				data-layout-template="true"
@@ -25503,6 +25503,173 @@
       childList: true,
       subtree: true,
     });
+  })();
+</script>
+
+<script id="sw-cms-loader">
+  (function () {
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProjects(projects) {
+      var stream = document.querySelector(".sw-cards-stream");
+      if (!stream || !Array.isArray(projects)) return;
+
+      stream.innerHTML = projects
+        .map(function (item) {
+          var pos = item.pos || "pos-left";
+          var title = escapeHtml(item.title);
+          var img = escapeHtml(item.image);
+          return (
+            '<figure class="sw-card ' + pos + '" data-full="' + img + '">' +
+              '<img class="sw-card-media" src="' + img + '" alt="' + title + '" loading="lazy" />' +
+              '<figcaption class="sw-card-hoverbar">' +
+                '<span class="sw-card-label">' + title + '</span>' +
+                '<span class="sw-card-arrow" aria-hidden="true">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<polyline points="15 3 21 3 21 9"></polyline>' +
+                    '<polyline points="9 21 3 21 3 15"></polyline>' +
+                    '<line x1="21" y1="3" x2="14" y2="10"></line>' +
+                    '<line x1="3" y1="21" x2="10" y2="14"></line>' +
+                  '</svg>' +
+                '</span>' +
+              '</figcaption>' +
+            '</figure>'
+          );
+        })
+        .join("");
+
+      // Re-bind fullscreen lightbox clicks to newly rendered cards
+      var lb = document.querySelector(".sw-lightbox");
+      var lbImg = lb ? lb.querySelector("img") : null;
+      if (lb && lbImg) {
+        stream.querySelectorAll(".sw-card").forEach(function (card) {
+          card.addEventListener("click", function () {
+            lbImg.src = card.getAttribute("data-full");
+            lb.classList.add("is-open");
+          });
+        });
+      }
+    }
+
+    function renderAbout(about) {
+      var container = document.querySelector(".sw-about-content");
+      if (!container || !about) return;
+
+      var paragraphsHtml = (about.paragraphs || [])
+        .map(function (p) {
+          return '<p class="sw-about-text">' + escapeHtml(p) + "</p>";
+        })
+        .join("");
+
+      var expHtml = (about.experience || [])
+        .map(function (row) {
+          return (
+            '<div class="sw-exp-row">' +
+              '<span class="sw-exp-role">' +
+                escapeHtml(row.role) +
+                (row.company
+                  ? ' <span class="sw-exp-company">— ' + escapeHtml(row.company) + "</span>"
+                  : "") +
+              "</span>" +
+              '<span class="sw-exp-date">' + escapeHtml(row.date) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      container.innerHTML =
+        '<div class="sw-about-top">' +
+          '<div class="sw-about-bio-col">' +
+            '<div class="sw-about-bio-copy">' +
+              '<h2 id="sw-about-heading" class="sw-about-label">' + escapeHtml(about.heading) + "</h2>" +
+              paragraphsHtml +
+            "</div>" +
+            '<a href="' + escapeHtml(about.buttonHref || "#contact") + '" class="sw-about-cv-btn">' +
+              escapeHtml(about.buttonText || "Get in touch") +
+            "</a>" +
+          "</div>" +
+          '<figure class="sw-about-photo-wrap">' +
+            '<img src="' + escapeHtml(about.portrait) + '" alt="Swarnim Adhikari (swrnymx7)" loading="lazy" />' +
+          "</figure>" +
+        "</div>" +
+        '<div class="sw-about-bottom">' +
+          '<div class="sw-exp-col">' +
+            '<h3 class="sw-about-label">Experience</h3>' +
+            '<div class="sw-exp-table">' + expHtml + "</div>" +
+          "</div>" +
+        "</div>";
+    }
+
+    function renderContact(contact) {
+      var card = document.querySelector(".sw-contact-card");
+      if (!card || !contact) return;
+
+      var bgArt = card.querySelector(".sw-contact-bg-art");
+      var bgHtml = bgArt ? bgArt.outerHTML : "";
+
+      var socialsHtml = (contact.socials || [])
+        .map(function (s) {
+          return (
+            '<a class="sw-contact-social-link" href="' +
+            escapeHtml(s.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(s.label) +
+            "</a>"
+          );
+        })
+        .join("");
+
+      var email = escapeHtml(contact.email || "me@swrnym.xyz");
+      card.innerHTML =
+        bgHtml +
+        '<p class="sw-contact-eyebrow">' + escapeHtml(contact.eyebrow || "Get in touch") + "</p>" +
+        '<div class="sw-contact-socials">' + socialsHtml + "</div>" +
+        '<p class="sw-contact-sub">Or drop an email at <a href="mailto:' + email + '">' + email + "</a></p>" +
+        '<a class="sw-contact-btn" href="mailto:' + email + '">' + escapeHtml(contact.buttonText || "Send email") + "</a>";
+    }
+
+    function applyCmsData(data) {
+      if (!data) return;
+      if (data.seo && data.seo.description) {
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", data.seo.description);
+      }
+      if (data.hero && data.hero.subtitle) {
+        var sub = document.querySelector(".framer-vtou2i p");
+        if (sub) sub.textContent = data.hero.subtitle;
+      }
+      renderProjects(data.projects);
+      renderAbout(data.about);
+      renderContact(data.contact);
+    }
+
+    function initCms() {
+      fetch("/content.json?v=" + Date.now())
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (!data) return;
+          // Apply immediately and re-apply once after Framer finishes initial hydration
+          applyCmsData(data);
+          setTimeout(function () {
+            applyCmsData(data);
+          }, 600);
+        })
+        .catch(function () {});
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initCms);
+    } else {
+      initCms();
+    }
   })();
 </script>
 
