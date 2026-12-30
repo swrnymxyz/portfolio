@@ -7555,14 +7555,19 @@
   .sw-webcard-frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
     overflow: hidden;
     background: #0d0d0d;
   }
 
   .sw-webcard-frame .sw-card-media {
-    position: absolute;
-    inset: 0;
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sw-card--web .sw-card-hoverbar {
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0) 0%, rgba(17, 17, 17, 0.72) 45%, rgba(17, 17, 17, 0.94) 100%);
   }
 
   .sw-card-sub {
@@ -25472,7 +25477,7 @@
     var WORKS = [
       {
         type: "web",
-        src: "/images/typespecimen-preview.svg",
+        src: "/images/typespecimen-ui.png",
         title: "TypeSpecimen",
         sub: "Interactive Typography & Pairing Playground",
         tag: "Web App · Live",

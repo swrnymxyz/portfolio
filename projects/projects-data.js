@@ -16,7 +16,7 @@ window.SW_WEB_PROJECTS = [
     category: "Web Application · Design Tool",
     role: "Web Engineering & UI Design",
     status: "Live",
-    image: "/images/typespecimen-preview.svg",
+    image: "/images/typespecimen-ui.png",
     imageAlt: "TypeSpecimen interactive typography specimen and font pairing playground interface",
     liveUrl: "https://typespecimen.swrnym.xyz/",
     liveDomain: "typespecimen.swrnym.xyz",
