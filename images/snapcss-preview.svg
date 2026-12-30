@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bgSnap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0d0d0d"/>
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="snapFrame">
+      <rect x="64" y="64" width="1472" height="872" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bgSnap)"/>
+
+  <!-- Architectural studio grid -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <line x1="0" y1="200" x2="1600" y2="200"/>
+    <line x1="0" y1="400" x2="1600" y2="400"/>
+    <line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="0" y1="800" x2="1600" y2="800"/>
+    <line x1="320" y1="0" x2="320" y2="1000"/>
+    <line x1="640" y1="0" x2="640" y2="1000"/>
+    <line x1="960" y1="0" x2="960" y2="1000"/>
+    <line x1="1280" y1="0" x2="1280" y2="1000"/>
+  </g>
+
+  <g clip-path="url(#snapFrame)">
+    <rect x="64" y="64" width="1472" height="872" rx="14" fill="#111111"/>
+
+    <!-- Top App Bar -->
+    <rect x="64" y="64" width="1472" height="72" fill="#151515"/>
+    <line x1="64" y1="136" x2="1536" y2="136" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <rect x="96" y="84" width="32" height="32" rx="7" fill="#ffffff"/>
+    <text x="112" y="105" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="700" font-size="13" fill="#111111">{ }</text>
+    <text x="142" y="105" font-family="'Inter Display', -apple-system, sans-serif" font-weight="600" font-size="16" letter-spacing="-0.02em" fill="#ffffff">SnapCSS</text>
+
+    <!-- Applied AI Pill Badge -->
+    <rect x="232" y="86" width="166" height="28" rx="14" fill="#1d1d1d" stroke="#ffffff" stroke-opacity="0.14"/>
+    <circle cx="249" cy="100" r="4" fill="#f5b942"/>
+    <text x="262" y="104" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="0.06em" fill="#cccccc">APPLIED AI · WIP</text>
+
+    <!-- Right Mode Pills -->
+    <rect x="1174" y="84" width="140" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="1244" y="104" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#b8b8b8">UPLOAD IMAGE</text>
+
+    <rect x="1326" y="84" width="178" height="32" rx="16" fill="#ffffff"/>
+    <text x="1415" y="104" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#111111">EXTRACT CSS ↗</text>
+
+    <!-- Left Pane: Uploaded UI Screenshot + Vision Detection Overlay -->
+    <rect x="64" y="136" width="760" height="800" fill="#131313"/>
+    <line x1="824" y1="136" x2="824" y2="936" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <text x="104" y="182" font-family="'IBM Plex Mono', monospace" font-size="11.5" letter-spacing="0.08em" fill="#888888">01 / USER SCREENSHOT INPUT</text>
+    <text x="784" y="182" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#777777">VISION PARSER ACTIVE</text>
+
+    <!-- Simulated Uploaded UI Card inside Dropzone -->
+    <rect x="104" y="206" width="680" height="584" rx="10" fill="#181818" stroke="#ffffff" stroke-opacity="0.14" stroke-dasharray="6 6"/>
+
+    <!-- Inner mock UI screenshot being analyzed -->
+    <rect x="148" y="252" width="592" height="492" rx="10" fill="#111111" stroke="#ffffff" stroke-opacity="0.12"/>
+
+    <!-- Detected element bounding box 1: Header -->
+    <rect x="180" y="286" width="528" height="48" rx="6" fill="#181818" stroke="#52e58a" stroke-opacity="0.7" stroke-width="1.2"/>
+    <rect x="180" y="266" width="114" height="18" rx="4" fill="#52e58a"/>
+    <text x="188" y="279" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#111111">NAV · FLEX</text>
+    <rect x="198" y="304" width="76" height="10" rx="5" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="578" y="300" width="110" height="20" rx="10" fill="#2a2a2a"/>
+
+    <!-- Detected element bounding box 2: Hero Card -->
+    <rect x="180" y="366" width="528" height="196" rx="8" fill="#161616" stroke="#f5b942" stroke-opacity="0.8" stroke-width="1.2"/>
+    <rect x="180" y="346" width="154" height="18" rx="4" fill="#f5b942"/>
+    <text x="188" y="359" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#111111">CARD · RADIUS 8PX</text>
+    <text x="208" y="424" font-family="'Inter Display', sans-serif" font-size="34" font-weight="600" letter-spacing="-0.03em" fill="#ffffff">Screenshot to CSS</text>
+    <text x="208" y="458" font-family="'Inter Display', sans-serif" font-size="16" fill="#9a9a9a">Detecting spacing, colors, radius &amp; typography...</text>
+    <rect x="208" y="488" width="142" height="38" rx="19" fill="#ffffff"/>
+    <text x="279" y="511" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#111111">GET STARTED</text>
+
+    <!-- Detected element bounding box 3: 2-col Grid -->
+    <rect x="180" y="592" width="254" height="118" rx="8" fill="#171717" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+    <rect x="454" y="592" width="254" height="118" rx="8" fill="#171717" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+    <rect x="180" y="572" width="136" height="18" rx="4" fill="#2a2a2a"/>
+    <text x="188" y="585" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#e5e5e5">GRID · 2 COL 20PX</text>
+
+    <!-- Subtle horizontal scan beam -->
+    <rect x="148" y="468" width="592" height="2" fill="url(#scanLine)"/>
+
+    <!-- Extracted Color Swatches Strip -->
+    <text x="104" y="832" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.06em" fill="#888888">DETECTED TOKENS</text>
+    <g transform="translate(104, 848)">
+      <rect x="0" y="0" width="124" height="44" rx="7" fill="#191919" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="22" cy="22" r="9" fill="#111111" stroke="#ffffff" stroke-opacity="0.35"/>
+      <text x="40" y="26" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#cccccc">#111111</text>
+
+      <rect x="138" y="0" width="124" height="44" rx="7" fill="#191919" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="160" cy="22" r="9" fill="#171717" stroke="#ffffff" stroke-opacity="0.35"/>
+      <text x="178" y="26" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#cccccc">#171717</text>
+
+      <rect x="276" y="0" width="124" height="44" rx="7" fill="#191919" stroke="#ffffff" stroke-opacity="0.12"/>
+      <circle cx="298" cy="22" r="9" fill="#ffffff"/>
+      <text x="316" y="26" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#cccccc">#FFFFFF</text>
+
+      <rect x="414" y="0" width="144" height="44" rx="7" fill="#191919" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="432" y="26" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#888888">RADIUS: <tspan fill="#ffffff">8px</tspan></text>
+    </g>
+
+    <!-- Right Pane: Generated CSS Output -->
+    <rect x="824" y="136" width="712" height="800" fill="#101010"/>
+    <text x="868" y="182" font-family="'IBM Plex Mono', monospace" font-size="11.5" letter-spacing="0.08em" fill="#888888">02 / GENERATED CSS OUTPUT</text>
+    <text x="1492" y="182" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#52e58a">READY TO COPY</text>
+    <line x1="868" y1="204" x2="1492" y2="204" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Code Panel -->
+    <rect x="868" y="232" width="624" height="660" rx="10" fill="#141414" stroke="#ffffff" stroke-opacity="0.12"/>
+
+    <g font-family="'IBM Plex Mono', monospace" font-size="14.5">
+      <text x="900" y="280" fill="#666666">/* SnapCSS — Extracted Design Tokens */</text>
+      <text x="900" y="314" fill="#f5b942">:root <tspan fill="#888888">{</tspan></text>
+      <text x="926" y="346" fill="#9a9a9a">--surface-bg: <tspan fill="#ffffff">#111111</tspan>;</text>
+      <text x="926" y="376" fill="#9a9a9a">--surface-card: <tspan fill="#ffffff">#161616</tspan>;</text>
+      <text x="926" y="406" fill="#9a9a9a">--border-subtle: <tspan fill="#ffffff">rgba(255, 255, 255, 0.12)</tspan>;</text>
+      <text x="926" y="436" fill="#9a9a9a">--radius-card: <tspan fill="#ffffff">8px</tspan>;</text>
+      <text x="926" y="466" fill="#9a9a9a">--font-display: <tspan fill="#ffffff">"Inter Display", sans-serif</tspan>;</text>
+      <text x="900" y="496" fill="#888888">}</text>
+
+      <text x="900" y="544" fill="#52e58a">.hero-card <tspan fill="#888888">{</tspan></text>
+      <text x="926" y="576" fill="#9a9a9a">display: <tspan fill="#ffffff">flex</tspan>;</text>
+      <text x="926" y="606" fill="#9a9a9a">flex-direction: <tspan fill="#ffffff">column</tspan>;</text>
+      <text x="926" y="636" fill="#9a9a9a">gap: <tspan fill="#ffffff">18px</tspan>;</text>
+      <text x="926" y="666" fill="#9a9a9a">padding: <tspan fill="#ffffff">32px</tspan>;</text>
+      <text x="926" y="696" fill="#9a9a9a">background: <tspan fill="#ffffff">var(--surface-card)</tspan>;</text>
+      <text x="926" y="726" fill="#9a9a9a">border: <tspan fill="#ffffff">1px solid var(--border-subtle)</tspan>;</text>
+      <text x="926" y="756" fill="#9a9a9a">border-radius: <tspan fill="#ffffff">var(--radius-card)</tspan>;</text>
+      <text x="900" y="786" fill="#888888">}</text>
+
+      <text x="900" y="832" fill="#52e58a">.feature-grid <tspan fill="#888888">{</tspan></text>
+      <text x="926" y="862" fill="#9a9a9a">display: <tspan fill="#ffffff">grid</tspan>; <tspan fill="#9a9a9a">grid-template-columns:</tspan> <tspan fill="#ffffff">1fr 1fr</tspan>;</text>
+    </g>
+  </g>
+
+  <rect x="64" y="64" width="1472" height="872" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

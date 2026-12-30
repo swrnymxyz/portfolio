@@ -1,9 +1,9 @@
 /**
- * Web App & Interactive Projects Registry — Swrnymx7
+ * Web App & Applied AI Projects Registry — Swrnymx7 (Web Engineer & Graphic Designer)
  *
  * HOW TO ADD A NEW PROJECT:
  * 1. Drop your 16:10 preview screenshot into /images/ (e.g. /images/my-app.png)
- * 2. Copy one project object below and fill in its name, image, liveUrl, stack, and documentation.
+ * 2. Copy one project object below and fill in its name, image, liveUrl (optional if in progress), stack, and documentation.
  * 3. Save — the /projects/ page automatically updates the project count, quick index, preview, and docs.
  */
 window.SW_WEB_PROJECTS = [
@@ -14,7 +14,7 @@ window.SW_WEB_PROJECTS = [
     tagline: "Interactive typography specimen and font pairing playground with fluid CSS clamp() scaling, live viewport testing, and instant code export.",
     year: "2026",
     category: "Web Application · Design Tool",
-    role: "Design & Front-End Engineering",
+    role: "Web Engineering & UI Design",
     status: "Live",
     image: "/images/typespecimen-preview.svg",
     imageAlt: "TypeSpecimen interactive typography specimen and font pairing playground interface",
@@ -69,6 +69,68 @@ window.SW_WEB_PROJECTS = [
         {
           label: "Motion System",
           value: "GSAP 3 + ScrollTrigger for tactile specimen reveal demonstrations without compromising layout stability."
+        }
+      ]
+    }
+  },
+  {
+    id: "snapcss",
+    number: "02",
+    name: "SnapCSS",
+    tagline: "Ongoing applied AI web app that takes any user-provided UI screenshot and extracts clean, structured CSS — including layout rules, spacing, color tokens, and typography.",
+    year: "2026",
+    category: "Applied AI Web App · Ongoing",
+    role: "Applied AI Engineering & Interface Design",
+    status: "In Progress",
+    image: "/images/snapcss-preview.svg",
+    imageAlt: "SnapCSS applied AI screenshot-to-CSS extraction workspace preview",
+    liveUrl: "",
+    liveDomain: "In Active Development",
+    repoUrl: "https://github.com/swrnymxyz/snapCSS",
+    allowEmbedPreview: false,
+    stack: [
+      "Applied AI",
+      "Vision-to-CSS",
+      "TypeScript",
+      "React",
+      "Design Tokens",
+      "CSS Architecture"
+    ],
+    documentation: {
+      overview: [
+        "SnapCSS is an ongoing applied AI web engineering project designed to eliminate the tedious manual step of translating visual UI references into stylesheets. Users upload or paste a screenshot of an interface component, and SnapCSS parses visual hierarchy, colors, borders, radii, typography, and layout geometry into clean, readable CSS.",
+        "Built from the perspective of a Web Engineer & Graphic Designer, the focus isn't noisy raw code dumps — it's generating maintainable CSS variables and structured rules you can drop straight into real front-end codebases."
+      ],
+      capabilities: [
+        {
+          title: "Screenshot-to-CSS Extraction",
+          detail: "Upload any interface screenshot to infer structural containers, Flexbox/Grid relationships, spacing rhythm, and surface styling automatically."
+        },
+        {
+          title: "Design Token & Color Detection",
+          detail: "Extracts primary surfaces, borders, text contrast levels, border radii, and font proportions into reusable CSS custom properties (:root tokens)."
+        },
+        {
+          title: "Clean, Production-Focused Output",
+          detail: "Prioritizes concise semantic selectors and modular CSS rules over bloated inline styles so developers can inspect, tweak, and copy immediately."
+        },
+        {
+          title: "Active Development Roadmap",
+          detail: "Currently iterating on vision prompt accuracy, live side-by-side preview rendering, and multi-format export (vanilla CSS & Tailwind utilities)."
+        }
+      ],
+      architecture: [
+        {
+          label: "Applied AI Pipeline",
+          value: "Multimodal vision analysis pipeline that interprets visual UI screenshots and maps visual properties into structured style definitions."
+        },
+        {
+          label: "Front-End Workspace",
+          value: "Interactive split-pane upload and code-inspection interface engineered for fast visual-to-code iteration."
+        },
+        {
+          label: "Current Stage",
+          value: "Ongoing build — repository live on GitHub while core extraction accuracy and live deployment are being finalized."
         }
       ]
     }

@@ -726,7 +726,7 @@
 		/>
 		<meta
 			name="description"
-			content="Graphics & UI/UX designer based in Nepal, crafting visual designs across digital products, interfaces, brand identities, and high-impact graphics."
+			content="Web Engineer & Graphic Designer based in Nepal, building interactive & applied AI web applications alongside high-impact visual and graphic design."
 		/>
 		<meta
 			name="framer-search-index"
@@ -766,11 +766,11 @@
 		/>
 		<meta
 			property="og:title"
-			content="Swrnymx7"
+			content="Swrnymx7 — Web Engineer & Graphic Designer"
 		/>
 		<meta
 			property="og:description"
-			content="Graphics & UI/UX designer based in Nepal, crafting visual designs across digital products, interfaces, brand identities, and high-impact graphics."
+			content="Web Engineer & Graphic Designer based in Nepal, building interactive & applied AI web applications alongside high-impact visual and graphic design."
 		/>
 		<meta
 			property="og:image"
@@ -783,11 +783,11 @@
 		/>
 		<meta
 			name="twitter:title"
-			content="Swrnymx7"
+			content="Swrnymx7 — Web Engineer & Graphic Designer"
 		/>
 		<meta
 			name="twitter:description"
-			content="Graphics & UI/UX designer based in Nepal, crafting visual designs across digital products, interfaces, brand identities, and high-impact graphics."
+			content="Web Engineer & Graphic Designer based in Nepal, building interactive & applied AI web applications alongside high-impact visual and graphic design."
 		/>
 		<meta
 			name="twitter:image"
@@ -7832,6 +7832,52 @@
       padding: 13px 22px;
     }
   }
+
+  /* Rebranded Intro Statement (matches Framer fluid-text 3.5vw typography + blur reveal) */
+  .framer-1ipens > .framer-179jsz-container,
+  .framer-1ipens > .ssr-variant {
+    display: none !important;
+  }
+
+  .sw-intro-statement {
+    width: 100%;
+    font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: clamp(24px, 3.5vw, 58px);
+    letter-spacing: -0.036em;
+    line-height: 1.072em;
+    text-align: center;
+    color: var(--token-401306c8-8be9-4252-941c-0b4569535dd0, #ffffff);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .sw-intro-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--w, 0) * 22ms);
+  }
+
+  .sw-intro-statement.is-visible .sw-intro-word {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+
+  @media (max-width: 809.98px) {
+    .sw-intro-statement {
+      font-size: 24px;
+      line-height: 1.15em;
+    }
+  }
 </style>
 <style id="framerexporter-hide-framer-badge">
   #__framer-badge-container,
@@ -10825,8 +10871,8 @@
 														);
 													"
 													class="framer-text"
-													>Graphics &amp; UI/UX
-													designer</span
+													>Web Engineer &amp; Graphic
+													Designer</span
 												>
 												currently based in
 												<span
@@ -25411,10 +25457,10 @@
             '<div class="sw-webapps-copy">' +
               '<span class="sw-webapps-badge">' +
                 '<span class="sw-webapps-live-dot" aria-hidden="true"></span>' +
-                '<span>Web Apps &amp; Builds · 01 Live</span>' +
+                '<span>Web Apps &amp; Applied AI · 02 Projects</span>' +
               '</span>' +
               '<h3 class="sw-webapps-heading">Web App<br>Projects</h3>' +
-              '<p class="sw-webapps-sub">Interactive creative tools &amp; front-end engineering beyond static graphics — featuring TypeSpecimen, a fluid typography playground.</p>' +
+              '<p class="sw-webapps-sub">Interactive creative tools &amp; applied AI web engineering — featuring TypeSpecimen and SnapCSS, an AI screenshot-to-CSS workspace.</p>' +
               '<div class="sw-webapps-actions">' +
                 '<span class="sw-webapps-cta">' +
                   '<span class="sw-roll-text" aria-hidden="true">' + buildRollText("Explore Web Apps") + '</span>' +
@@ -25422,7 +25468,7 @@
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
                   '</span>' +
                 '</span>' +
-                '<span class="sw-webapps-meta-tag">Docs · Live Preview · Code</span>' +
+                '<span class="sw-webapps-meta-tag">TypeSpecimen · SnapCSS (In Progress)</span>' +
               '</div>' +
             '</div>' +
             '<div class="sw-webapps-visual" aria-hidden="true">' +
@@ -25626,8 +25672,8 @@
             '<div class="sw-about-bio-copy">' +
               '<h2 class="sw-about-label">Bio</h2>' +
               '<div>' +
-                '<p class="sw-about-text">I grew up in Nepal and studied Computer Engineering before realizing I cared just as much about how software looks as how it runs. That mix stuck. When I build visual work or interfaces, I\x27m always thinking about how every detail will hold up on screen.</p>' +
-                '<p class="sw-about-text">Graphic design and Photoshop are at the core of what I do, shaping bold visuals, edits, and compositions alongside UI/UX and front end work in React. Every piece is focused on clean execution, strong contrast, balanced spacing, and deliberate visual details.</p>' +
+                '<p class="sw-about-text">I\x27m a Web Engineer &amp; Graphic Designer based in Nepal with a background in Computer Engineering — obsessed equally with how software is engineered and how it looks on screen. That intersection shapes everything I build.</p>' +
+                '<p class="sw-about-text">On the engineering side, I build interactive web apps and applied AI tools in React and TypeScript — from fluid typography systems like TypeSpecimen to screenshot-to-CSS workflows like SnapCSS. On the visual side, graphic design and Photoshop drive my eye for bold compositions, contrast, and deliberate interface craft.</p>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -25950,6 +25996,52 @@
       }
     }
 
+    function syncRebrandCopy() {
+      // Hero subtitle: ensure Framer hydration never reverts role back to "Graphics & UI/UX designer"
+      var heroRoleSpans = document.querySelectorAll(".framer-vtou2i p span.framer-text");
+      for (var h = 0; h < heroRoleSpans.length; h++) {
+        var txt = (heroRoleSpans[h].textContent || "").replace(/\s+/g, " ").trim();
+        if (/graphics\s*&\s*ui\/ux\s*designer/i.test(txt)) {
+          heroRoleSpans[h].textContent = "Web Engineer & Graphic Designer";
+        }
+      }
+
+      // Intro statement: mount rebranded fluid-text statement inside .framer-1ipens
+      var introContainer = document.querySelector('.framer-1lx3on4 .framer-1ipens');
+      if (introContainer && !introContainer.querySelector(".sw-intro-statement")) {
+        var statement =
+          "I engineer interactive & applied AI web apps and craft bold graphic design across every medium, from digital tools and interfaces to high-impact visuals. My mission is to turn sharp concepts into memorable products that leave a lasting impression.";
+        var h1 = document.createElement("h1");
+        h1.className = "sw-intro-statement";
+        h1.setAttribute("aria-label", statement);
+        h1.innerHTML = statement
+          .split(" ")
+          .map(function (word, idx) {
+            return '<span class="sw-intro-word" style="--w:' + idx + '">' + word + "</span>";
+          })
+          .join(" ");
+        introContainer.appendChild(h1);
+
+        if ("IntersectionObserver" in window) {
+          var introObs = new IntersectionObserver(
+            function (entries) {
+              for (var e = 0; e < entries.length; e++) {
+                if (entries[e].isIntersecting) {
+                  h1.classList.add("is-visible");
+                  introObs.disconnect();
+                  break;
+                }
+              }
+            },
+            { threshold: 0.15 }
+          );
+          introObs.observe(h1);
+        } else {
+          h1.classList.add("is-visible");
+        }
+      }
+    }
+
     function syncLayoutAndBrand() {
       // 1. Replace mobile navbar "J. Freeland" with "Swrnymx7™"
       var brandLinks = document.querySelectorAll('a[aria-label*="Freeland" i]');
@@ -25959,6 +26051,9 @@
 
       // 2. Split top navbar Work(06) into distinct Graphics & Web Apps items
       syncTopNavbarWorkSplit();
+
+      // 3. Keep Hero role & Intro statement locked to "Web Engineer & Graphic Designer"
+      syncRebrandCopy();
 
       // 3. Replace any mailto:jasper@freeland.com links hydrated from Framer JS
       var mailLinks = document.querySelectorAll('a[href^="mailto:"]');
