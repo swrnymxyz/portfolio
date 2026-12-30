@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0d0d0d"/>
+    </linearGradient>
+    <linearGradient id="stageGlow" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="pillFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8d8d8"/>
+    </linearGradient>
+    <clipPath id="frameClip">
+      <rect x="64" y="64" width="1472" height="872" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Studio Canvas Background -->
+  <rect width="1600" height="1000" fill="url(#bgGrad)"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="1">
+    <line x1="0" y1="200" x2="1600" y2="200"/>
+    <line x1="0" y1="400" x2="1600" y2="400"/>
+    <line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="0" y1="800" x2="1600" y2="800"/>
+    <line x1="320" y1="0" x2="320" y2="1000"/>
+    <line x1="640" y1="0" x2="640" y2="1000"/>
+    <line x1="960" y1="0" x2="960" y2="1000"/>
+    <line x1="1280" y1="0" x2="1280" y2="1000"/>
+  </g>
+
+  <!-- Main App Window -->
+  <g clip-path="url(#frameClip)">
+    <rect x="64" y="64" width="1472" height="872" rx="14" fill="#111111"/>
+
+    <!-- Top Application Bar -->
+    <rect x="64" y="64" width="1472" height="72" fill="#151515"/>
+    <line x1="64" y1="136" x2="1536" y2="136" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Brand mark Aa + TypeSpecimen -->
+    <rect x="96" y="84" width="32" height="32" rx="7" fill="#ffffff"/>
+    <text x="112" y="105" text-anchor="middle" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="14" fill="#111111">Aa</text>
+    <text x="142" y="105" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="600" font-size="16" letter-spacing="-0.02em" fill="#ffffff">TypeSpecimen</text>
+
+    <!-- Mood switcher pills -->
+    <g font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="500">
+      <rect x="470" y="84" width="110" height="32" rx="16" fill="#ffffff"/>
+      <text x="525" y="104" text-anchor="middle" fill="#111111">PRODUCT UI</text>
+
+      <rect x="590" y="84" width="98" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="639" y="104" text-anchor="middle" fill="#9a9a9a">EDITORIAL</text>
+
+      <rect x="698" y="84" width="106" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="751" y="104" text-anchor="middle" fill="#9a9a9a">SWISS GRID</text>
+
+      <rect x="814" y="84" width="102" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="865" y="104" text-anchor="middle" fill="#9a9a9a">DEVELOPER</text>
+
+      <rect x="926" y="84" width="84" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="968" y="104" text-anchor="middle" fill="#9a9a9a">POSTER</text>
+    </g>
+
+    <!-- Right Toolbar Buttons -->
+    <rect x="1282" y="84" width="96" height="32" rx="16" fill="#222222" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="1330" y="104" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#cccccc">DESKTOP</text>
+
+    <rect x="1390" y="84" width="116" height="32" rx="16" fill="#2a2a2a" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="1448" y="104" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#ffffff">EXPORT CSS</text>
+
+    <!-- Left Control Sidebar -->
+    <rect x="64" y="136" width="388" height="800" fill="#141414"/>
+    <line x1="452" y1="136" x2="452" y2="936" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Sidebar Section: Heading Role -->
+    <text x="96" y="182" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="0.08em" fill="#888888">HEADING ROLE</text>
+    <rect x="96" y="198" width="324" height="46" rx="7" fill="#1b1b1b" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="114" y="226" font-family="'Inter Display', sans-serif" font-size="15" font-weight="500" fill="#ffffff">Inter Display</text>
+    <text x="398" y="226" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#888888">600</text>
+
+    <!-- Fluid Clamp Slider 1 -->
+    <text x="96" y="282" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.06em" fill="#888888">FLUID SCALE · CLAMP()</text>
+    <text x="420" y="282" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#dddddd">4.5rem</text>
+    <rect x="96" y="296" width="324" height="4" rx="2" fill="#262626"/>
+    <rect x="96" y="296" width="234" height="4" rx="2" fill="#ffffff"/>
+    <circle cx="330" cy="298" r="7" fill="#ffffff"/>
+
+    <!-- Tracking Slider -->
+    <text x="96" y="346" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.06em" fill="#888888">LETTER SPACING</text>
+    <text x="420" y="346" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#dddddd">-0.04em</text>
+    <rect x="96" y="360" width="324" height="4" rx="2" fill="#262626"/>
+    <rect x="96" y="360" width="112" height="4" rx="2" fill="#ffffff"/>
+    <circle cx="208" cy="362" r="7" fill="#ffffff"/>
+
+    <!-- Line Height Slider -->
+    <text x="96" y="410" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.06em" fill="#888888">LINE HEIGHT</text>
+    <text x="420" y="410" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#dddddd">0.98</text>
+    <rect x="96" y="424" width="324" height="4" rx="2" fill="#262626"/>
+    <rect x="96" y="424" width="146" height="4" rx="2" fill="#ffffff"/>
+    <circle cx="242" cy="426" r="7" fill="#ffffff"/>
+
+    <line x1="96" y1="468" x2="420" y2="468" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Sidebar Section: Body Role -->
+    <text x="96" y="510" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="0.08em" fill="#888888">BODY ROLE</text>
+    <rect x="96" y="526" width="324" height="46" rx="7" fill="#1b1b1b" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="114" y="554" font-family="'Inter Display', sans-serif" font-size="15" font-weight="400" fill="#ffffff">Inter</text>
+    <text x="398" y="554" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#888888">400</text>
+
+    <!-- Modular Scale Card -->
+    <text x="96" y="616" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="0.08em" fill="#888888">MODULAR SCALE</text>
+    <g font-family="'IBM Plex Mono', monospace" font-size="11.5">
+      <rect x="96" y="632" width="156" height="38" rx="7" fill="#ffffff"/>
+      <text x="174" y="655" text-anchor="middle" fill="#111111" font-weight="600">1.250 MAJOR</text>
+      <rect x="264" y="632" width="156" height="38" rx="7" fill="#1b1b1b" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="342" y="655" text-anchor="middle" fill="#9a9a9a">1.333 FOURTH</text>
+    </g>
+
+    <!-- Live CSS Code Preview Box -->
+    <rect x="96" y="704" width="324" height="196" rx="7" fill="#0d0d0d" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="114" y="732" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="0.06em" fill="#777777">GENERATED CSS</text>
+    <g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#cfcfcf">
+      <text x="114" y="762" fill="#888888">--font-display: <tspan fill="#ffffff">"Inter Display"</tspan>;</text>
+      <text x="114" y="788" fill="#888888">--text-hero: <tspan fill="#ffffff">clamp(2.2rem,</tspan></text>
+      <text x="128" y="810" fill="#ffffff">5.2vw, 4.5rem);</text>
+      <text x="114" y="838" fill="#888888">letter-spacing: <tspan fill="#ffffff">-0.04em</tspan>;</text>
+      <text x="114" y="864" fill="#888888">font-feature: <tspan fill="#ffffff">"cv03", "ss01"</tspan>;</text>
+    </g>
+
+    <!-- Right Specimen Preview Stage -->
+    <rect x="452" y="136" width="1084" height="800" fill="url(#stageGlow)"/>
+
+    <!-- Stage Meta Header -->
+    <text x="516" y="196" font-family="'IBM Plex Mono', monospace" font-size="12" letter-spacing="0.08em" fill="#888888">01 / SPECIMEN PREVIEW · PRODUCT UI PRESET</text>
+    <text x="1472" y="196" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#888888">INTER DISPLAY + INTER</text>
+    <line x1="516" y1="216" x2="1472" y2="216" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Giant Display Headline -->
+    <text x="516" y="346" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-size="92" font-weight="600" letter-spacing="-0.045em" fill="#ffffff">Interfaces built on</text>
+    <text x="516" y="446" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-size="92" font-weight="600" letter-spacing="-0.045em" fill="#ffffff">quiet precision.</text>
+
+    <!-- Body Copy Specimen -->
+    <text x="516" y="518" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="400" letter-spacing="-0.01em" fill="#b8b8b8">Tight geometric display tracking paired with calm, high-legibility</text>
+    <text x="516" y="554" font-family="'Inter Display', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="400" letter-spacing="-0.01em" fill="#b8b8b8">body text for apps, typography systems, and responsive layouts.</text>
+
+    <!-- Divider -->
+    <line x1="516" y1="612" x2="1472" y2="612" stroke="#ffffff" stroke-opacity="0.1"/>
+
+    <!-- Specimen Waterfall Preview Rows -->
+    <g>
+      <text x="516" y="660" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#777777">H1 · 72PX</text>
+      <text x="646" y="666" font-family="'Inter Display', sans-serif" font-size="38" font-weight="600" letter-spacing="-0.03em" fill="#ffffff">Sphinx of black quartz, judge my vow</text>
+
+      <line x1="516" y1="696" x2="1472" y2="696" stroke="#ffffff" stroke-opacity="0.07"/>
+
+      <text x="516" y="742" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#777777">H2 · 40PX</text>
+      <text x="646" y="746" font-family="'Inter Display', sans-serif" font-size="26" font-weight="500" letter-spacing="-0.02em" fill="#dcdcdc">Fluid clamp() scaling with modular rhythm</text>
+
+      <line x1="516" y1="774" x2="1472" y2="774" stroke="#ffffff" stroke-opacity="0.07"/>
+
+      <text x="516" y="818" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#777777">BODY · 18PX</text>
+      <text x="646" y="820" font-family="'Inter Display', sans-serif" font-size="18" font-weight="400" fill="#a8a8a8">Export production-ready CSS variables, Tailwind config, or shareable URLs.</text>
+
+      <line x1="516" y1="848" x2="1472" y2="848" stroke="#ffffff" stroke-opacity="0.07"/>
+
+      <text x="516" y="892" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#777777">GLYPHS</text>
+      <text x="646" y="894" font-family="'Inter Display', sans-serif" font-size="20" font-weight="500" letter-spacing="0.06em" fill="#888888">Aa Bb Cc Dd Ee Ff Gg 0123456789 &amp; % # @ ↗</text>
+    </g>
+  </g>
+
+  <!-- Crisp outer window border -->
+  <rect x="64" y="64" width="1472" height="872" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>

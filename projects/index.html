@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Projects — Swrnymx7</title>
+    <meta
+      name="description"
+      content="Interactive web applications, creative tools, and front-end engineering projects by Swarnim Adhikari (Swrnymx7) — including TypeSpecimen."
+    />
+    <link rel="icon" type="image/png" href="/images/favicon_io/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/images/favicon_io/apple-touch-icon.png" />
+
+    <style>
+      /* Self-hosted Inter Display matching index.html */
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/bHYNJqzTyl2lqvmMiRRS6Y16Es.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 400;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 500;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/PfdOpgzFf7N2Uye9JX7xRKYTgSc.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 600;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/qITWJ2WdG0wrgQPDb8lvnYnTXDg.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 700;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2)
+          format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --bg: #111111;
+        --surface: #161616;
+        --surface-elevated: #1b1b1b;
+        --pill-bg: #2a2a2a;
+        --pill-hover: #454545;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-muted: #888888;
+        --border: rgba(255, 255, 255, 0.12);
+        --border-hover: rgba(255, 255, 255, 0.28);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --gutter: 5vw;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        font-family: "Inter Display", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
+        overflow-x: clip;
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* =========================================================
+         TOP NAVIGATION BAR (Matches swrnym.xyz header & split-roll)
+         ========================================================= */
+      .sw-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        padding: 26px var(--gutter) 18px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 24px;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 17, 0.94) 0%,
+          rgba(17, 17, 17, 0.78) 70%,
+          rgba(17, 17, 17, 0) 100%
+        );
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .sw-nav-left {
+        justify-self: start;
+      }
+
+      .sw-nav-center {
+        display: flex;
+        align-items: center;
+        gap: clamp(24px, 3.6vw, 56px);
+        justify-self: center;
+      }
+
+      .sw-nav-right {
+        justify-self: end;
+      }
+
+      .sw-nav-link {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.025em;
+        line-height: 1.6em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .sw-nav-link.is-active {
+        color: var(--text-primary);
+      }
+
+      .sw-nav-link.is-active::after {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffffff;
+        margin-left: 7px;
+      }
+
+      /* Staggered Character-Roll Hover Animation (identical to Framer navbar) */
+      .sw-roll-text {
+        position: relative;
+        display: inline-flex;
+        overflow: hidden;
+        line-height: 1.3em;
+      }
+
+      .sw-roll-char {
+        position: relative;
+        display: inline-block;
+        transition: transform 0.38s var(--ease);
+        transition-delay: calc(var(--i, 0) * 14ms);
+        will-change: transform;
+      }
+
+      .sw-roll-char::after {
+        content: attr(data-char);
+        position: absolute;
+        left: 0;
+        top: 100%;
+        color: #ffffff;
+      }
+
+      .sw-nav-link:hover .sw-roll-char,
+      .sw-pill:hover .sw-roll-char,
+      .sw-back-link:hover .sw-roll-char {
+        transform: translateY(-100%);
+      }
+
+      /* =========================================================
+         HERO SECTION
+         ========================================================= */
+      .sw-page {
+        width: 100%;
+        padding: 0 var(--gutter);
+      }
+
+      .sw-hero {
+        padding: clamp(56px, 8vw, 110px) 0 clamp(44px, 5vw, 72px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sw-hero-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+
+      .sw-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        transition: color 0.25s ease;
+      }
+
+      .sw-back-link:hover {
+        color: #ffffff;
+      }
+
+      .sw-back-link svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s var(--ease);
+      }
+
+      .sw-back-link:hover svg {
+        transform: translateX(-3px);
+      }
+
+      .sw-eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.2em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .sw-hero-title-mask {
+        overflow: hidden;
+      }
+
+      .sw-hero-title {
+        margin: 0;
+        font-family: "Inter Display", sans-serif;
+        font-size: clamp(52px, 9.6vw, 152px);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        line-height: 0.9em;
+        color: var(--text-primary);
+        transform: translateY(105%);
+        opacity: 0;
+        animation: swSlideUpReveal 0.9s var(--ease) 0.06s forwards;
+      }
+
+      .sw-hero-bottom {
+        margin-top: clamp(28px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 32px;
+        align-items: end;
+      }
+
+      .sw-hero-sub {
+        margin: 0;
+        font-size: clamp(18px, 1.55vw, 22px);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.4em;
+        color: var(--text-secondary);
+        max-width: 680px;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: swFadeUp 0.8s var(--ease) 0.2s forwards;
+      }
+
+      .sw-hero-stats {
+        display: flex;
+        justify-content: flex-end;
+        gap: 36px;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: swFadeUp 0.8s var(--ease) 0.28s forwards;
+      }
+
+      .sw-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        text-align: right;
+      }
+
+      .sw-stat-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .sw-stat-val {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      /* =========================================================
+         QUICK PROJECT INDEX TABLE (Mirrors .sw-exp-table)
+         ========================================================= */
+      .sw-index-section {
+        padding: 40px 0 24px;
+      }
+
+      .sw-index-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .sw-index-table {
+        border-top: 1px solid var(--border);
+      }
+
+      .sw-index-row {
+        display: grid;
+        grid-template-columns: 56px minmax(180px, 1.1fr) minmax(180px, 1.2fr) auto 36px;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+        transition: border-color 0.25s ease, padding-left 0.3s var(--ease);
+      }
+
+      .sw-index-row:hover {
+        border-bottom-color: var(--border-hover);
+        padding-left: 8px;
+      }
+
+      .sw-index-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .sw-index-name {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
+      }
+
+      .sw-index-cat {
+        font-size: 16px;
+        color: var(--text-muted);
+      }
+
+      .sw-index-year {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .sw-index-arrow {
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        transition: background-color 0.25s ease, transform 0.3s var(--ease);
+      }
+
+      .sw-index-row:hover .sw-index-arrow {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translate(2px, -2px);
+      }
+
+      /* =========================================================
+         PROJECT CASE STUDY / SHOWCASE BLOCKS
+         ========================================================= */
+      .sw-projects-feed {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sw-project-entry {
+        padding: clamp(56px, 7vw, 96px) 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sw-project-entry:last-child {
+        border-bottom: none;
+        padding-bottom: clamp(32px, 4vw, 56px);
+      }
+
+      .sw-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+      }
+
+      .sw-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Project Header */
+      .sw-project-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+      }
+
+      .sw-project-title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 780px;
+      }
+
+      .sw-project-kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .sw-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #52e58a;
+        box-shadow: 0 0 10px rgba(82, 229, 138, 0.55);
+        display: inline-block;
+      }
+
+      .sw-project-title {
+        margin: 0;
+        font-size: clamp(38px, 5vw, 72px);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 0.98em;
+        color: var(--text-primary);
+      }
+
+      .sw-project-tagline {
+        margin: 4px 0 0;
+        font-size: clamp(17px, 1.35vw, 20px);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.45em;
+        color: var(--text-secondary);
+      }
+
+      .sw-project-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* Pill Buttons (exact match to .sw-about-cv-btn / .sw-contact-btn) */
+      .sw-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 22px;
+        border-radius: 100px;
+        border: 1px solid transparent;
+        background-color: var(--pill-bg);
+        color: rgba(255, 255, 255, 0.86);
+        font-family: "Inter Display", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      }
+
+      .sw-pill:hover {
+        background-color: var(--pill-hover);
+        color: #ffffff;
+      }
+
+      .sw-pill--primary {
+        background-color: #ffffff;
+        color: #111111;
+      }
+
+      .sw-pill--primary .sw-roll-char::after {
+        color: #111111;
+      }
+
+      .sw-pill--primary:hover {
+        background-color: #e4e4e4;
+        color: #111111;
+      }
+
+      .sw-pill--ghost {
+        background-color: transparent;
+        border-color: var(--border);
+        color: var(--text-secondary);
+      }
+
+      .sw-pill--ghost:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-hover);
+        color: #ffffff;
+      }
+
+      .sw-pill svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s var(--ease);
+      }
+
+      .sw-pill:hover svg {
+        transform: translate(2px, -2px);
+      }
+
+      /* =========================================================
+         PREVIEW SECTION (Image + Hoverbar + Optional Live Embed)
+         ========================================================= */
+      .sw-preview-shell {
+        border-radius: 7px;
+        overflow: hidden;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+        transition: border-color 0.3s ease;
+      }
+
+      .sw-preview-shell:hover {
+        border-color: var(--border-hover);
+      }
+
+      .sw-preview-chrome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 18px;
+        background-color: #141414;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .sw-preview-address {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.72);
+        letter-spacing: 0.02em;
+      }
+
+      .sw-preview-address a {
+        transition: color 0.2s ease;
+      }
+
+      .sw-preview-address a:hover {
+        color: #ffffff;
+      }
+
+      .sw-preview-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sw-mode-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.22s ease;
+      }
+
+      .sw-mode-btn:hover {
+        color: #ffffff;
+        border-color: var(--border-hover);
+      }
+
+      .sw-mode-btn.is-active {
+        background: var(--pill-bg);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .sw-preview-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background-color: #0e0e0e;
+        overflow: hidden;
+      }
+
+      .sw-preview-link {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .sw-preview-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.7s var(--ease);
+      }
+
+      .sw-preview-link:hover .sw-preview-img {
+        transform: scale(1.03);
+      }
+
+      /* Matching .sw-card-hoverbar from homepage */
+      .sw-preview-hoverbar {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 26px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 17, 0) 0%,
+          rgba(17, 17, 17, 0.86) 100%
+        );
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.32s ease, transform 0.32s var(--ease);
+      }
+
+      .sw-preview-link:hover .sw-preview-hoverbar,
+      .sw-preview-link:focus-visible .sw-preview-hoverbar {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .sw-preview-hover-label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sw-preview-hover-title {
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+      }
+
+      .sw-preview-hover-sub {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .sw-preview-hover-arrow {
+        width: 40px;
+        height: 40px;
+        border-radius: 100%;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        transition: transform 0.3s var(--ease), background-color 0.25s ease;
+      }
+
+      .sw-preview-link:hover .sw-preview-hover-arrow {
+        background: rgba(255, 255, 255, 0.24);
+        transform: translate(2px, -2px);
+      }
+
+      .sw-preview-iframe-wrap {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background: #111111;
+      }
+
+      .sw-preview-stage.is-live .sw-preview-link {
+        display: none;
+      }
+
+      .sw-preview-stage.is-live .sw-preview-iframe-wrap {
+        display: block;
+      }
+
+      .sw-preview-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #111111;
+      }
+
+      /* =========================================================
+         DOCUMENTATION SECTION (2-Column Editorial Split)
+         ========================================================= */
+      .sw-docs-grid {
+        margin-top: clamp(36px, 4.5vw, 56px);
+        display: grid;
+        grid-template-columns: minmax(240px, 0.42fr) 1fr;
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+
+      .sw-docs-sidebar {
+        position: sticky;
+        top: 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .sw-meta-table {
+        border-top: 1px solid var(--border);
+      }
+
+      .sw-meta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sw-meta-key {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .sw-meta-val {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.4em;
+        color: var(--text-secondary);
+      }
+
+      .sw-meta-val a {
+        color: #ffffff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        transition: border-color 0.2s ease;
+      }
+
+      .sw-meta-val a:hover {
+        border-bottom-color: #ffffff;
+      }
+
+      .sw-stack-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .sw-stack-pill {
+        padding: 5px 11px;
+        border-radius: 100px;
+        background: var(--surface-elevated);
+        border: 1px solid var(--border);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.78);
+        letter-spacing: 0.02em;
+      }
+
+      .sw-docs-body {
+        display: flex;
+        flex-direction: column;
+        gap: 44px;
+      }
+
+      .sw-doc-block {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .sw-doc-paragraph {
+        margin: 0;
+        font-size: clamp(17px, 1.45vw, 20px);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.5em;
+        color: var(--text-secondary);
+      }
+
+      .sw-cap-table {
+        border-top: 1px solid var(--border);
+      }
+
+      .sw-cap-row {
+        display: grid;
+        grid-template-columns: minmax(170px, 0.42fr) 1fr;
+        gap: 20px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sw-cap-title {
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      .sw-cap-detail {
+        font-size: 16px;
+        line-height: 1.5em;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      /* =========================================================
+         FOOTER STRIP (Blends with homepage footer)
+         ========================================================= */
+      .sw-footer {
+        padding: 56px var(--gutter) 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .sw-footer-cta-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface);
+        padding: clamp(36px, 5vw, 60px) clamp(24px, 4vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-cta-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 600px;
+      }
+
+      .sw-footer-cta-title {
+        margin: 0;
+        font-size: clamp(26px, 3vw, 42px);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.08em;
+      }
+
+      .sw-footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-note {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      @keyframes swSlideUpReveal {
+        from {
+          transform: translateY(105%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes swFadeUp {
+        from {
+          transform: translateY(18px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* =========================================================
+         RESPONSIVE BREAKPOINTS (1199.98px & 809.98px match index.html)
+         ========================================================= */
+      @media (max-width: 1199.98px) {
+        :root {
+          --gutter: 30px;
+        }
+
+        .sw-hero-bottom {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .sw-hero-stats {
+          justify-content: flex-start;
+        }
+
+        .sw-stat {
+          text-align: left;
+        }
+
+        .sw-docs-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .sw-docs-sidebar {
+          position: static;
+        }
+      }
+
+      @media (max-width: 809.98px) {
+        :root {
+          --gutter: 20px;
+        }
+
+        .sw-topbar {
+          grid-template-columns: auto auto;
+          row-gap: 12px;
+          padding: 20px var(--gutter) 14px;
+        }
+
+        .sw-nav-center {
+          grid-column: 1 / -1;
+          order: 3;
+          justify-self: start;
+          gap: 18px;
+          flex-wrap: wrap;
+        }
+
+        .sw-nav-link {
+          font-size: 12px;
+        }
+
+        .sw-index-row {
+          grid-template-columns: 38px 1fr auto;
+        }
+
+        .sw-index-cat,
+        .sw-index-year {
+          display: none;
+        }
+
+        .sw-preview-stage {
+          aspect-ratio: auto;
+        }
+
+        .sw-preview-stage.is-live {
+          aspect-ratio: 4 / 5;
+        }
+
+        .sw-preview-img {
+          position: relative;
+          aspect-ratio: 16 / 10;
+          height: auto;
+        }
+
+        .sw-preview-hoverbar {
+          position: relative;
+          opacity: 1;
+          transform: none;
+          padding: 14px 16px;
+          background: #141414;
+          border-top: 1px solid var(--border);
+        }
+
+        .sw-preview-hover-title {
+          font-size: 16px;
+        }
+
+        .sw-cap-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .sw-preview-controls {
+          width: 100%;
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sw-topbar" aria-label="Primary Navigation">
+      <div class="sw-nav-left">
+        <a class="sw-nav-link" href="/" data-roll="Swrnymx7™">Swrnymx7™</a>
+      </div>
+      <nav class="sw-nav-center" aria-label="Sections">
+        <a class="sw-nav-link" href="/" data-roll="Home">Home</a>
+        <a class="sw-nav-link" href="/#selected-work" data-roll="Work(06)">Work(06)</a>
+        <a class="sw-nav-link is-active" href="/projects/" id="navProjectsCount" data-roll="Projects(01)">Projects(01)</a>
+        <a class="sw-nav-link" href="/#about-me" data-roll="About">About</a>
+      </nav>
+      <div class="sw-nav-right">
+        <a class="sw-nav-link" href="/#contact" data-roll="Let's Talk">Let's Talk</a>
+      </div>
+    </header>
+
+    <main class="sw-page">
+      <section class="sw-hero" aria-label="Web Projects Overview">
+        <div class="sw-hero-meta-row">
+          <a class="sw-back-link" href="/#selected-work">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span data-roll="Back to Selected Works">Back to Selected Works</span>
+          </a>
+          <p class="sw-eyebrow">Web Apps &amp; Interactive Builds · ©2025—2026</p>
+        </div>
+
+        <div class="sw-hero-title-mask">
+          <h1 class="sw-hero-title">Web Projects</h1>
+        </div>
+
+        <div class="sw-hero-bottom">
+          <p class="sw-hero-sub">
+            Interactive web applications, typography systems, and digital tools — documented with live previews, architecture notes, and direct links to each build.
+          </p>
+          <div class="sw-hero-stats">
+            <div class="sw-stat">
+              <span class="sw-stat-label">Archive</span>
+              <span class="sw-stat-val" id="heroProjectCount">01 Build</span>
+            </div>
+            <div class="sw-stat">
+              <span class="sw-stat-label">Focus</span>
+              <span class="sw-stat-val">UI · Motion · Front-End</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sw-index-section sw-reveal" aria-label="Project Index">
+        <div class="sw-index-header">
+          <h2 class="sw-eyebrow">Index</h2>
+          <span class="sw-eyebrow" id="indexMetaLabel">01 Project</span>
+        </div>
+        <div class="sw-index-table" id="projectsIndex"></div>
+      </section>
+
+      <section class="sw-projects-feed" id="projectsFeed" aria-label="Project Case Studies"></section>
+    </main>
+
+    <footer class="sw-footer">
+      <div class="sw-footer-cta-card sw-reveal">
+        <div class="sw-footer-cta-copy">
+          <p class="sw-eyebrow">Collaboration</p>
+          <h2 class="sw-footer-cta-title">Have a web app or product interface in mind?</h2>
+        </div>
+        <a class="sw-pill sw-pill--primary" href="/#contact">
+          <span data-roll="Let's Design Together">Let's Design Together</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="sw-footer-bottom">
+        <div class="sw-footer-links">
+          <a class="sw-nav-link" href="/" data-roll="Swrnymx7™">Swrnymx7™</a>
+          <a class="sw-nav-link" href="https://github.com/swrnymxyz" target="_blank" rel="noopener noreferrer" data-roll="GitHub">GitHub</a>
+          <a class="sw-nav-link" href="https://instagram.com/swrnymx7" target="_blank" rel="noopener noreferrer" data-roll="Instagram">Instagram</a>
+          <a class="sw-nav-link" href="https://www.linkedin.com/in/swarnimadh/" target="_blank" rel="noopener noreferrer" data-roll="LinkedIn">LinkedIn</a>
+        </div>
+        <span class="sw-footer-note">©2026 Swrnymx7</span>
+      </div>
+    </footer>
+
+    <script src="./projects-data.js"></script>
+    <script>
+      (function () {
+        function escapeHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function buildRollHTML(text) {
+          return (
+            '<span class="sw-roll-text" aria-hidden="true">' +
+            Array.from(String(text || ""))
+              .map(function (ch, idx) {
+                var display = ch === " " ? "&nbsp;" : escapeHtml(ch);
+                var attr = ch === " " ? "\u00A0" : escapeHtml(ch);
+                return (
+                  '<span class="sw-roll-char" style="--i:' +
+                  idx +
+                  '" data-char="' +
+                  attr +
+                  '">' +
+                  display +
+                  "</span>"
+                );
+              })
+              .join("") +
+            "</span>"
+          );
+        }
+
+        function applyRollText(root) {
+          var nodes = (root || document).querySelectorAll("[data-roll]");
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            var label = el.getAttribute("data-roll");
+            if (!label) continue;
+            el.setAttribute("aria-label", label);
+            el.innerHTML = buildRollHTML(label);
+          }
+        }
+
+        function pad2(n) {
+          return n < 10 ? "0" + n : String(n);
+        }
+
+        var arrowSvg =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10" /></svg>';
+
+        function renderProjects() {
+          var projects = Array.isArray(window.SW_WEB_PROJECTS)
+            ? window.SW_WEB_PROJECTS
+            : [];
+
+          var countPadded = pad2(projects.length);
+          var navCount = document.getElementById("navProjectsCount");
+          if (navCount) {
+            var navLabel = "Projects(" + countPadded + ")";
+            navCount.setAttribute("data-roll", navLabel);
+            navCount.textContent = navLabel;
+          }
+
+          var heroCount = document.getElementById("heroProjectCount");
+          if (heroCount) {
+            heroCount.textContent =
+              countPadded + (projects.length === 1 ? " Build" : " Builds");
+          }
+
+          var indexMeta = document.getElementById("indexMetaLabel");
+          if (indexMeta) {
+            indexMeta.textContent =
+              countPadded + (projects.length === 1 ? " Project" : " Projects");
+          }
+
+          var indexEl = document.getElementById("projectsIndex");
+          var feedEl = document.getElementById("projectsFeed");
+          if (!indexEl || !feedEl) return;
+
+          indexEl.innerHTML = projects
+            .map(function (p, i) {
+              var num = escapeHtml(p.number || pad2(i + 1));
+              return (
+                '<a class="sw-index-row" href="#project-' +
+                escapeHtml(p.id) +
+                '">' +
+                '<span class="sw-index-num">' +
+                num +
+                "</span>" +
+                '<span class="sw-index-name">' +
+                escapeHtml(p.name) +
+                "</span>" +
+                '<span class="sw-index-cat">' +
+                escapeHtml(p.category) +
+                "</span>" +
+                '<span class="sw-index-year">' +
+                escapeHtml(p.year) +
+                "</span>" +
+                '<span class="sw-index-arrow" aria-hidden="true">' +
+                arrowSvg +
+                "</span>" +
+                "</a>"
+              );
+            })
+            .join("");
+
+          feedEl.innerHTML = projects
+            .map(function (p, i) {
+              var num = escapeHtml(p.number || pad2(i + 1));
+              var id = escapeHtml(p.id);
+              var name = escapeHtml(p.name);
+              var liveUrl = escapeHtml(p.liveUrl);
+              var domain = escapeHtml(p.liveDomain || p.liveUrl);
+              var repoUrl = p.repoUrl ? escapeHtml(p.repoUrl) : "";
+              var imgSrc = escapeHtml(p.image);
+              var imgAlt = escapeHtml(p.imageAlt || p.name + " preview");
+
+              var stackHtml = (p.stack || [])
+                .map(function (tech) {
+                  return '<span class="sw-stack-pill">' + escapeHtml(tech) + "</span>";
+                })
+                .join("");
+
+              var overviewHtml = ((p.documentation && p.documentation.overview) || [])
+                .map(function (para) {
+                  return '<p class="sw-doc-paragraph">' + escapeHtml(para) + "</p>";
+                })
+                .join("");
+
+              var capsHtml = ((p.documentation && p.documentation.capabilities) || [])
+                .map(function (cap) {
+                  return (
+                    '<div class="sw-cap-row">' +
+                    '<div class="sw-cap-title">' +
+                    escapeHtml(cap.title) +
+                    "</div>" +
+                    '<div class="sw-cap-detail">' +
+                    escapeHtml(cap.detail) +
+                    "</div>" +
+                    "</div>"
+                  );
+                })
+                .join("");
+
+              var archHtml = ((p.documentation && p.documentation.architecture) || [])
+                .map(function (item) {
+                  return (
+                    '<div class="sw-cap-row">' +
+                    '<div class="sw-cap-title">' +
+                    escapeHtml(item.label) +
+                    "</div>" +
+                    '<div class="sw-cap-detail">' +
+                    escapeHtml(item.value) +
+                    "</div>" +
+                    "</div>"
+                  );
+                })
+                .join("");
+
+              var embedControls = p.allowEmbedPreview
+                ? '<div class="sw-preview-controls">' +
+                  '<button type="button" class="sw-mode-btn is-active" data-preview-mode="image" data-target="stage-' +
+                  id +
+                  '">Preview Image</button>' +
+                  '<button type="button" class="sw-mode-btn" data-preview-mode="live" data-target="stage-' +
+                  id +
+                  '" data-src="' +
+                  liveUrl +
+                  '">Live Interactive</button>' +
+                  "</div>"
+                : "";
+
+              return (
+                '<article class="sw-project-entry" id="project-' +
+                id +
+                '">' +
+                '<div class="sw-project-head sw-reveal">' +
+                '<div class="sw-project-title-wrap">' +
+                '<div class="sw-project-kicker">' +
+                "<span>" +
+                num +
+                "</span>" +
+                "<span>·</span>" +
+                '<span class="sw-status-dot" aria-hidden="true"></span>' +
+                "<span>" +
+                escapeHtml(p.status || "Live") +
+                " · " +
+                escapeHtml(p.year) +
+                "</span>" +
+                "</div>" +
+                '<h2 class="sw-project-title">' +
+                name +
+                "</h2>" +
+                '<p class="sw-project-tagline">' +
+                escapeHtml(p.tagline) +
+                "</p>" +
+                "</div>" +
+                '<div class="sw-project-actions">' +
+                '<a class="sw-pill sw-pill--primary" href="' +
+                liveUrl +
+                '" target="_blank" rel="noopener noreferrer">' +
+                '<span data-roll="Launch Live App">Launch Live App</span>' +
+                arrowSvg +
+                "</a>" +
+                (repoUrl
+                  ? '<a class="sw-pill sw-pill--ghost" href="' +
+                    repoUrl +
+                    '" target="_blank" rel="noopener noreferrer">' +
+                    '<span data-roll="GitHub">GitHub</span>' +
+                    arrowSvg +
+                    "</a>"
+                  : "") +
+                "</div>" +
+                "</div>" +
+                /* Interactive Preview Section */
+                '<div class="sw-preview-shell sw-reveal">' +
+                '<div class="sw-preview-chrome">' +
+                '<div class="sw-preview-address">' +
+                '<span class="sw-status-dot" aria-hidden="true"></span>' +
+                '<a href="' +
+                liveUrl +
+                '" target="_blank" rel="noopener noreferrer">' +
+                domain +
+                " ↗</a>" +
+                "</div>" +
+                embedControls +
+                "</div>" +
+                '<div class="sw-preview-stage" id="stage-' +
+                id +
+                '">' +
+                '<a class="sw-preview-link" href="' +
+                liveUrl +
+                '" target="_blank" rel="noopener noreferrer" aria-label="Open ' +
+                name +
+                ' live webpage">' +
+                '<img class="sw-preview-img" src="' +
+                imgSrc +
+                '" alt="' +
+                imgAlt +
+                '" loading="lazy" />' +
+                '<div class="sw-preview-hoverbar">' +
+                '<div class="sw-preview-hover-label">' +
+                '<span class="sw-preview-hover-title">Open ' +
+                name +
+                "</span>" +
+                '<span class="sw-preview-hover-sub">Visit ' +
+                domain +
+                "</span>" +
+                "</div>" +
+                '<span class="sw-preview-hover-arrow" aria-hidden="true">' +
+                arrowSvg +
+                "</span>" +
+                "</div>" +
+                "</a>" +
+                '<div class="sw-preview-iframe-wrap">' +
+                '<iframe class="sw-preview-iframe" title="' +
+                name +
+                ' interactive preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+                "</div>" +
+                "</div>" +
+                "</div>" +
+                /* Structured Documentation */
+                '<div class="sw-docs-grid">' +
+                '<aside class="sw-docs-sidebar sw-reveal" aria-label="' +
+                name +
+                ' metadata">' +
+                '<h3 class="sw-eyebrow">Project Specs</h3>' +
+                '<div class="sw-meta-table">' +
+                '<div class="sw-meta-row"><span class="sw-meta-key">Category</span><span class="sw-meta-val">' +
+                escapeHtml(p.category) +
+                "</span></div>" +
+                '<div class="sw-meta-row"><span class="sw-meta-key">Role</span><span class="sw-meta-val">' +
+                escapeHtml(p.role) +
+                "</span></div>" +
+                '<div class="sw-meta-row"><span class="sw-meta-key">Year</span><span class="sw-meta-val">' +
+                escapeHtml(p.year) +
+                "</span></div>" +
+                '<div class="sw-meta-row"><span class="sw-meta-key">Live Webpage</span><span class="sw-meta-val"><a href="' +
+                liveUrl +
+                '" target="_blank" rel="noopener noreferrer">' +
+                domain +
+                " ↗</a></span></div>" +
+                (repoUrl
+                  ? '<div class="sw-meta-row"><span class="sw-meta-key">Repository</span><span class="sw-meta-val"><a href="' +
+                    repoUrl +
+                    '" target="_blank" rel="noopener noreferrer">github.com/swrnymxyz/' +
+                    name +
+                    " ↗</a></span></div>"
+                  : "") +
+                '<div class="sw-meta-row"><span class="sw-meta-key">Stack</span><div class="sw-stack-pills">' +
+                stackHtml +
+                "</div></div>" +
+                "</div>" +
+                "</aside>" +
+                '<div class="sw-docs-body">' +
+                '<section class="sw-doc-block sw-reveal">' +
+                '<h3 class="sw-eyebrow">Documentation — Overview</h3>' +
+                overviewHtml +
+                "</section>" +
+                (capsHtml
+                  ? '<section class="sw-doc-block sw-reveal">' +
+                    '<h3 class="sw-eyebrow">Core Capabilities</h3>' +
+                    '<div class="sw-cap-table">' +
+                    capsHtml +
+                    "</div>" +
+                    "</section>"
+                  : "") +
+                (archHtml
+                  ? '<section class="sw-doc-block sw-reveal">' +
+                    '<h3 class="sw-eyebrow">Technical Architecture</h3>' +
+                    '<div class="sw-cap-table">' +
+                    archHtml +
+                    "</div>" +
+                    "</section>"
+                  : "") +
+                "</div>" +
+                "</div>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        function bindPreviewToggles() {
+          document.addEventListener("click", function (e) {
+            var btn = e.target && e.target.closest ? e.target.closest(".sw-mode-btn") : null;
+            if (!btn) return;
+            var targetId = btn.getAttribute("data-target");
+            var mode = btn.getAttribute("data-preview-mode");
+            var stage = document.getElementById(targetId);
+            if (!stage) return;
+
+            var group = btn.parentElement ? btn.parentElement.querySelectorAll(".sw-mode-btn") : [];
+            for (var i = 0; i < group.length; i++) {
+              group[i].classList.toggle("is-active", group[i] === btn);
+            }
+
+            if (mode === "live") {
+              var iframe = stage.querySelector(".sw-preview-iframe");
+              var src = btn.getAttribute("data-src");
+              if (iframe && src && iframe.getAttribute("src") !== src) {
+                iframe.setAttribute("src", src);
+              }
+              stage.classList.add("is-live");
+            } else {
+              stage.classList.remove("is-live");
+            }
+          });
+        }
+
+        function initScrollReveals() {
+          var targets = document.querySelectorAll(".sw-reveal");
+          if (!("IntersectionObserver" in window)) {
+            for (var i = 0; i < targets.length; i++) {
+              targets[i].classList.add("is-visible");
+            }
+            return;
+          }
+
+          var obs = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  entries[i].target.classList.add("is-visible");
+                  obs.unobserve(entries[i].target);
+                }
+              }
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+          );
+
+          for (var j = 0; j < targets.length; j++) {
+            obs.observe(targets[j]);
+          }
+        }
+
+        renderProjects();
+        applyRollText(document);
+        bindPreviewToggles();
+        initScrollReveals();
+      })();
+    </script>
+  </body>
+</html>
