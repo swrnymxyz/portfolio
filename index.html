@@ -137,6 +137,8 @@
 			if (
 				label.indexOf("work") === 0 ||
 				text.indexOf("work") === 0 ||
+				label.indexOf("graphics") === 0 ||
+				text.indexOf("graphics") === 0 ||
 				href === "#selected-work"
 			) {
 				return "work";
@@ -7458,7 +7460,52 @@
     }
   }
 
-  /* End-of-works Web Apps editorial callout */
+  /* Top Navbar: 4 balanced center items (Home · Graphics · Web Apps · About) */
+  .framer-qBuGw .framer-3bv1hv {
+    gap: clamp(32px, 4vw, 60px) !important;
+  }
+
+  .framer-qBuGw.framer-v-yf7jpl .framer-3bv1hv {
+    gap: 0 !important;
+  }
+
+  .sw-nav-webapps-container {
+    flex: none;
+    width: auto;
+    height: auto;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sw-nav-webapps-link {
+    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace !important;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.6em;
+    text-align: left;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--token-9c839f99-8c8b-45db-a587-ab4dacbf1973, rgba(255, 255, 255, 0.8));
+    cursor: pointer;
+    white-space: nowrap;
+    text-transform: uppercase;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sw-nav-webapps-link .sw-roll-text {
+    line-height: 1.6em;
+  }
+
+  .sw-nav-webapps-link:hover .sw-roll-char {
+    transform: translateY(-100%);
+  }
+
+  /* End-of-works Web Apps High-Impact Editorial Showcase Card */
   .sw-cards-stream {
     padding-bottom: 12vh;
   }
@@ -7472,66 +7519,128 @@
     pointer-events: auto;
   }
 
-  .sw-webapps-bar {
-    display: flex;
+  .sw-webapps-card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    padding: 36px 0;
-    border-top: 1px solid var(--token-fdb03df2-e20e-4f91-958e-3ff06fd89ead, rgba(255, 255, 255, 0.12));
-    border-bottom: 1px solid var(--token-fdb03df2-e20e-4f91-958e-3ff06fd89ead, rgba(255, 255, 255, 0.12));
+    gap: clamp(32px, 4.5vw, 64px);
+    padding: clamp(36px, 4.6vw, 64px);
+    border-radius: 7px;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(17, 17, 17, 0) 70%),
+      linear-gradient(135deg, #171717 0%, #121212 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.62);
     text-decoration: none;
     color: inherit;
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(32px);
     transition:
-      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.3s ease;
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
   }
 
-  .sw-webapps-bar.is-visible {
+  .sw-webapps-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 85%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sw-webapps-card.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .sw-webapps-bar:hover {
-    border-top-color: rgba(255, 255, 255, 0.28);
-    border-bottom-color: rgba(255, 255, 255, 0.28);
+  .sw-webapps-card:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.78);
   }
 
   .sw-webapps-copy {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    max-width: 720px;
+    align-items: flex-start;
+    gap: 20px;
   }
 
-  .sw-webapps-eyebrow {
+  .sw-webapps-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    line-height: 1.2em;
+    letter-spacing: 0.05em;
+    line-height: 1;
     text-transform: uppercase;
-    color: var(--token-c5ca41be-9ab5-427e-89ad-f05d3da78955, #888);
-    margin: 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .sw-webapps-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #52e58a;
+    box-shadow: 0 0 10px rgba(82, 229, 138, 0.75);
+    animation: swPulseDot 2.2s ease-in-out infinite;
+  }
+
+  @keyframes swPulseDot {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.82);
+    }
   }
 
   .sw-webapps-heading {
     font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
     font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
-    font-size: clamp(22px, 2.2vw, 32px);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    line-height: 1.22em;
+    font-size: clamp(38px, 4.8vw, 72px);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.96em;
     color: var(--token-401306c8-8be9-4252-941c-0b4569535dd0, #fff);
     margin: 0;
   }
 
-  .sw-webapps-heading span {
-    color: rgba(255, 255, 255, 0.52);
+  .sw-webapps-sub {
+    font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
+    font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
+    font-size: clamp(16px, 1.35vw, 20px);
     font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.45em;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0;
+    max-width: 520px;
+  }
+
+  .sw-webapps-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 6px;
   }
 
   .sw-webapps-cta {
@@ -7539,22 +7648,34 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 13px 22px;
+    padding: 15px 26px;
     border-radius: 100px;
-    background-color: var(--token-ccfbe452-9b9c-4a05-bc99-2aae58a23ceb, #2a2a2a);
-    color: rgba(255, 255, 255, 0.82);
+    background-color: #ffffff;
+    color: #111111;
     font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-bar:hover .sw-webapps-cta {
-    background-color: var(--token-3c3d5393-278d-44bc-b3b3-5f1a6fe8aafb, #454545);
-    color: #fff;
+  .sw-webapps-card:hover .sw-webapps-cta {
+    background-color: #e6e6e6;
+    transform: translateY(-1px);
+  }
+
+  .sw-webapps-cta .sw-roll-char::after {
+    color: #111111;
+  }
+
+  .sw-webapps-meta-tag {
+    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--token-c5ca41be-9ab5-427e-89ad-f05d3da78955, #888);
   }
 
   .sw-roll-text {
@@ -7579,7 +7700,7 @@
     color: #fff;
   }
 
-  .sw-webapps-bar:hover .sw-roll-char {
+  .sw-webapps-card:hover .sw-roll-char {
     transform: translateY(-100%);
   }
 
@@ -7592,11 +7713,80 @@
     transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-bar:hover .sw-webapps-cta-arrow {
-    transform: translate(2px, -2px);
+  .sw-webapps-card:hover .sw-webapps-cta-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* Right Visual Preview Window inside Showcase Card */
+  .sw-webapps-visual {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #0e0e0e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+  }
+
+  .sw-webapps-card:hover .sw-webapps-visual {
+    transform: translateY(-4px) scale(1.015);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .sw-webapps-visual-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #151515;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .sw-webapps-visual-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .sw-webapps-visual-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .sw-webapps-visual-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .sw-webapps-visual-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sw-webapps-card:hover .sw-webapps-visual-frame img {
+    transform: scale(1.03);
   }
 
   @media (max-width: 1199.98px) {
+    .framer-qBuGw .framer-3bv1hv {
+      gap: 28px !important;
+    }
+
     .sw-cards-stream {
       padding-bottom: 10vh;
     }
@@ -7605,12 +7795,18 @@
       padding: 0 30px 12vh;
     }
 
-    .sw-webapps-bar {
-      padding: 30px 0;
+    .sw-webapps-card {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 36px 32px;
     }
   }
 
   @media (max-width: 809.98px) {
+    .sw-nav-webapps-link {
+      font-size: 13px;
+    }
+
     .sw-cards-stream {
       padding-bottom: 8vh !important;
     }
@@ -7619,19 +7815,21 @@
       padding: 0 20px 10vh;
     }
 
-    .sw-webapps-bar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 26px 0;
-    }
-
-    .sw-webapps-eyebrow {
-      font-size: 12px;
+    .sw-webapps-card {
+      padding: 28px 22px;
+      gap: 24px;
     }
 
     .sw-webapps-heading {
-      font-size: 20px;
+      font-size: 36px;
+    }
+
+    .sw-webapps-sub {
+      font-size: 16px;
+    }
+
+    .sw-webapps-cta {
+      padding: 13px 22px;
     }
   }
 </style>
@@ -25209,17 +25407,33 @@
 
       var webAppsCallout =
         '<div class="sw-webapps-callout" id="web-projects-cta">' +
-          '<a class="sw-webapps-bar" href="/projects/" data-sw-external-route="true" aria-label="Explore Web App Projects">' +
+          '<a class="sw-webapps-card" href="/projects/" data-sw-external-route="true" aria-label="Explore Web App Projects">' +
             '<div class="sw-webapps-copy">' +
-              '<p class="sw-webapps-eyebrow">Beyond Visuals — Web App Projects</p>' +
-              '<p class="sw-webapps-heading">Interactive web apps &amp; creative tools — <span>including TypeSpecimen and other builds.</span></p>' +
-            '</div>' +
-            '<span class="sw-webapps-cta">' +
-              '<span class="sw-roll-text" aria-hidden="true">' + buildRollText("Explore Projects") + '</span>' +
-              '<span class="sw-webapps-cta-arrow" aria-hidden="true">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
+              '<span class="sw-webapps-badge">' +
+                '<span class="sw-webapps-live-dot" aria-hidden="true"></span>' +
+                '<span>Web Apps &amp; Builds · 01 Live</span>' +
               '</span>' +
-            '</span>' +
+              '<h3 class="sw-webapps-heading">Web App<br>Projects</h3>' +
+              '<p class="sw-webapps-sub">Interactive creative tools &amp; front-end engineering beyond static graphics — featuring TypeSpecimen, a fluid typography playground.</p>' +
+              '<div class="sw-webapps-actions">' +
+                '<span class="sw-webapps-cta">' +
+                  '<span class="sw-roll-text" aria-hidden="true">' + buildRollText("Explore Web Apps") + '</span>' +
+                  '<span class="sw-webapps-cta-arrow" aria-hidden="true">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
+                  '</span>' +
+                '</span>' +
+                '<span class="sw-webapps-meta-tag">Docs · Live Preview · Code</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sw-webapps-visual" aria-hidden="true">' +
+              '<div class="sw-webapps-visual-bar">' +
+                '<span class="sw-webapps-visual-dots"><span></span><span></span><span></span></span>' +
+                '<span>typespecimen.swrnym.xyz ↗</span>' +
+              '</div>' +
+              '<div class="sw-webapps-visual-frame">' +
+                '<img src="/images/typespecimen-preview.svg" alt="" decoding="async" />' +
+              '</div>' +
+            '</div>' +
           '</a>' +
         '</div>';
 
@@ -25295,21 +25509,21 @@
         })(imgs[i]);
       }
 
-      var calloutBar = section.querySelector(".sw-webapps-bar");
-      if (calloutBar) {
+      var calloutCard = section.querySelector(".sw-webapps-card");
+      if (calloutCard) {
         if ("IntersectionObserver" in window) {
           var revealObs = new IntersectionObserver(function (entries) {
             for (var k = 0; k < entries.length; k++) {
               if (entries[k].isIntersecting) {
-                calloutBar.classList.add("is-visible");
+                calloutCard.classList.add("is-visible");
                 revealObs.disconnect();
                 break;
               }
             }
-          }, { threshold: 0.15 });
-          revealObs.observe(calloutBar);
+          }, { threshold: 0.12 });
+          revealObs.observe(calloutCard);
         } else {
-          calloutBar.classList.add("is-visible");
+          calloutCard.classList.add("is-visible");
         }
       }
 
@@ -25683,6 +25897,59 @@
       return true;
     }
 
+    function buildNavRollText(label) {
+      return (
+        '<span class="sw-roll-text" aria-hidden="true">' +
+        Array.from(label)
+          .map(function (ch, idx) {
+            var display = ch === " " ? "&nbsp;" : ch;
+            var attr = ch === " " ? "\u00A0" : ch.replace(/"/g, "&quot;");
+            return '<span class="sw-roll-char" style="--i:' + idx + '" data-char="' + attr + '">' + display + "</span>";
+          })
+          .join("") +
+        "</span>"
+      );
+    }
+
+    function createWebAppsNavContainer() {
+      var wrap = document.createElement("div");
+      wrap.className = "sw-nav-webapps-container";
+      wrap.innerHTML =
+        '<a class="sw-nav-webapps-link" href="/projects/" data-sw-external-route="true" aria-label="Web Apps">' +
+        buildNavRollText("Web Apps") +
+        "</a>";
+      return wrap;
+    }
+
+    function syncTopNavbarWorkSplit() {
+      var navRows = document.querySelectorAll(".framer-qBuGw .framer-3bv1hv");
+      for (var n = 0; n < navRows.length; n++) {
+        var row = navRows[n];
+        var workContainer = row.querySelector(".framer-9b7jdg-container");
+        var workLink = workContainer
+          ? workContainer.querySelector("a")
+          : row.querySelector('a[aria-label="Work"], a[aria-label="Graphics"]');
+
+        if (workLink) {
+          patchSplitTextElement(workLink, "Graphics");
+          if (workLink.getAttribute("href") !== "#selected-work") {
+            workLink.setAttribute("href", "#selected-work");
+          }
+        }
+
+        var existingWebApps = row.querySelector(".sw-nav-webapps-container");
+        var insertAfter =
+          workContainer ||
+          (workLink && workLink.closest ? workLink.closest("div") : null);
+
+        if (!existingWebApps && insertAfter && insertAfter.parentElement === row) {
+          insertAfter.after(createWebAppsNavContainer());
+        } else if (existingWebApps && insertAfter && insertAfter.nextElementSibling !== existingWebApps) {
+          insertAfter.after(existingWebApps);
+        }
+      }
+    }
+
     function syncLayoutAndBrand() {
       // 1. Replace mobile navbar "J. Freeland" with "Swrnymx7™"
       var brandLinks = document.querySelectorAll('a[aria-label*="Freeland" i]');
@@ -25690,7 +25957,10 @@
         patchSplitTextElement(brandLinks[i], "Swrnymx7™");
       }
 
-      // 2. Replace any mailto:jasper@freeland.com links hydrated from Framer JS
+      // 2. Split top navbar Work(06) into distinct Graphics & Web Apps items
+      syncTopNavbarWorkSplit();
+
+      // 3. Replace any mailto:jasper@freeland.com links hydrated from Framer JS
       var mailLinks = document.querySelectorAll('a[href^="mailto:"]');
       for (var m = 0; m < mailLinks.length; m++) {
         var href = mailLinks[m].getAttribute("href") || "";
@@ -25699,7 +25969,7 @@
         }
       }
 
-      // 3. Replace mobile footer "GET TEMPLATE ↗" with "LET'S DESIGN TOGETHER"
+      // 4. Replace mobile footer "GET TEMPLATE ↗" with "LET'S DESIGN TOGETHER"
       var footerLeft = document.querySelectorAll(
         '.framer-Dk3GM .framer-1d2qlwj a, .framer-Dk3GM .framer-1d2qlwj p, a[aria-label*="Get Template" i]'
       );
@@ -25719,7 +25989,7 @@
         }
       }
 
-      // 4. Keep Selected Works anchored above About Me
+      // 5. Keep Selected Works anchored above About Me
       var swPortfolio = document.querySelector(".sw-portfolio");
       if (!swPortfolio) return;
 

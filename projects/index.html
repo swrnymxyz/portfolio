@@ -1083,8 +1083,8 @@
       </div>
       <nav class="sw-nav-center" aria-label="Sections">
         <a class="sw-nav-link" href="/" data-roll="Home">Home</a>
-        <a class="sw-nav-link" href="/#selected-work" data-roll="Work(06)">Work(06)</a>
-        <a class="sw-nav-link is-active" href="/projects/" id="navProjectsCount" data-roll="Projects(01)">Projects(01)</a>
+        <a class="sw-nav-link" href="/#selected-work" data-roll="Graphics">Graphics</a>
+        <a class="sw-nav-link is-active" href="/projects/" id="navProjectsCount" data-roll="Web Apps">Web Apps</a>
         <a class="sw-nav-link" href="/#about-me" data-roll="About">About</a>
       </nav>
       <div class="sw-nav-right">
@@ -1220,7 +1220,7 @@
           var countPadded = pad2(projects.length);
           var navCount = document.getElementById("navProjectsCount");
           if (navCount) {
-            var navLabel = "Projects(" + countPadded + ")";
+            var navLabel = "Web Apps";
             navCount.setAttribute("data-roll", navLabel);
             navCount.textContent = navLabel;
           }
