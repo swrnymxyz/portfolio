@@ -77,15 +77,15 @@ window.SW_WEB_PROJECTS = [
     id: "snapcss",
     number: "02",
     name: "SnapCSS",
-    tagline: "Applied AI web application that analyzes any user-provided UI screenshot via Gemini Vision and extracts clean, editable HTML/CSS with live CodeMirror inspection.",
+    tagline: "Applied AI web app that turns any UI screenshot into clean, editable semantic HTML, CSS, and Tailwind code side by side — with clipboard paste and instant sample presets.",
     year: "2026",
     category: "Applied AI Web App",
     role: "Applied AI Engineering & Interface Design",
     status: "Live",
-    image: "/images/snapcss-preview.svg",
-    imageAlt: "SnapCSS applied AI screenshot-to-CSS extraction workspace preview",
-    liveUrl: "https://snapcss-rho.vercel.app/",
-    liveDomain: "snapcss-rho.vercel.app",
+    image: "/images/snapcss-ui.png",
+    imageAlt: "SnapCSS applied AI UI screenshot-to-code studio interface",
+    liveUrl: "https://snapcss.swrnym.xyz/",
+    liveDomain: "snapcss.swrnym.xyz",
     repoUrl: "https://github.com/swrnymxyz/snapCSS",
     allowEmbedPreview: true,
     stack: [
@@ -98,35 +98,35 @@ window.SW_WEB_PROJECTS = [
     ],
     documentation: {
       overview: [
-        "SnapCSS is an applied AI web engineering project built to remove the manual friction of translating UI screenshots into clean stylesheets. Users provide a screenshot of any interface or component, and SnapCSS uses multimodal AI analysis to infer layout structure, surfaces, borders, radii, spacing, and typography into clean, inspectable CSS.",
-        "Built from the combined perspective of a Web Engineer & Graphic Designer, it pairs Gemini-powered visual extraction with a real CodeMirror 6 editor so developers can inspect, refine, and copy production-ready styles right in the browser."
+        "SnapCSS is an applied AI web engineering project built to remove the manual friction of translating UI screenshots into clean stylesheets. Drop a design capture, paste directly from your clipboard (Cmd/Ctrl + V), or try an instant sample preset to inspect semantic HTML, CSS, and Tailwind side by side.",
+        "Built from the combined perspective of a Web Engineer & Graphic Designer, it pairs Gemini-powered visual extraction with a real CodeMirror 6 editor so developers can inspect, toggle between Tailwind and HTML + CSS output, refine, and copy production-ready styles right in the browser."
       ],
       capabilities: [
         {
-          title: "Screenshot-to-CSS Vision Pipeline",
-          detail: "Upload any UI screenshot and let Google Gemini Vision analyze containers, Flexbox/Grid relationships, surface hierarchy, and typography into structured markup and CSS."
+          title: "Drag, Drop & Clipboard Screenshot Capture",
+          detail: "Upload PNG, JPG, or WebP captures up to 4MB or press Cmd+V / Ctrl+V anywhere on the page to paste a screenshot straight from your clipboard."
+        },
+        {
+          title: "Tailwind & HTML + CSS Dual Output",
+          detail: "Switch cleanly between utility-first Tailwind CSS and semantic HTML + CSS output powered by Google Gemini Vision analysis."
         },
         {
           title: "In-Browser CodeMirror 6 Editor",
-          detail: "Inspect and refine extracted HTML & CSS directly inside a syntax-highlighted CodeMirror editor built for rapid front-end iteration."
+          detail: "Inspect and refine extracted HTML & CSS directly inside a syntax-highlighted CodeMirror editor alongside live visual output."
         },
         {
-          title: "Design Token & Surface Precision",
-          detail: "Captures colors, subtle borders, spacing scales, and border radii cleanly so generated styles feel hand-crafted rather than bloated."
-        },
-        {
-          title: "Continuous Applied AI Iteration",
-          detail: "Live on Vercel and actively evolving with improved prompt fidelity, cleaner token extraction, and faster screenshot-to-code workflows."
+          title: "Instant Sample Presets",
+          detail: "Includes zero-latency sample UI presets that load immediately with no API call so anyone can test the workflow right away."
         }
       ],
       architecture: [
         {
           label: "Framework & Runtime",
-          value: "Next.js 16 (App Router) with React 19, TypeScript 5, and Tailwind CSS 4 deployed on Vercel."
+          value: "Next.js 16 (App Router) with React 19, TypeScript 5, and Tailwind CSS 4 deployed at snapcss.swrnym.xyz."
         },
         {
           label: "Applied AI Engine",
-          value: "Powered by the official @google/genai SDK to process user-uploaded UI screenshots and synthesize structured HTML/CSS output."
+          value: "Powered by the official @google/genai SDK to process user-uploaded UI screenshots and synthesize structured HTML, CSS, and Tailwind output."
         },
         {
           label: "Code Experience",
