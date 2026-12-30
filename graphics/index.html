@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graphics Archive — Swrnymx7 · Web Engineer &amp; Graphic Designer</title>
+    <meta
+      name="description"
+      content="Complete archive of 17 graphic design works, posters, photo manipulations, and visual compositions by Swarnim Adhikari (Swrnymx7)."
+    />
+    <link rel="icon" type="image/png" href="/images/favicon_io/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/images/favicon_io/apple-touch-icon.png" />
+
+    <style>
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/bHYNJqzTyl2lqvmMiRRS6Y16Es.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 400;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 500;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "Inter Display";
+        src: url("/fonts/PfdOpgzFf7N2Uye9JX7xRKYTgSc.woff2") format("woff2");
+        font-display: swap;
+        font-style: normal;
+        font-weight: 600;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122,
+          U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2)
+          format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+          U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      :root {
+        --bg: #111111;
+        --surface: #161616;
+        --pill-bg: #2a2a2a;
+        --pill-hover: #454545;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-muted: #888888;
+        --border: rgba(255, 255, 255, 0.12);
+        --border-hover: rgba(255, 255, 255, 0.28);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --gutter: 5vw;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        font-family: "Inter Display", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
+        overflow-x: clip;
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Top Navigation Bar */
+      .sw-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        padding: 26px var(--gutter) 18px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 24px;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 17, 0.94) 0%,
+          rgba(17, 17, 17, 0.78) 70%,
+          rgba(17, 17, 17, 0) 100%
+        );
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .sw-nav-left {
+        justify-self: start;
+      }
+
+      .sw-nav-center {
+        display: flex;
+        align-items: center;
+        gap: clamp(24px, 3.6vw, 56px);
+        justify-self: center;
+      }
+
+      .sw-nav-right {
+        justify-self: end;
+      }
+
+      .sw-nav-link {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.025em;
+        line-height: 1.6em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .sw-nav-link.is-active {
+        color: var(--text-primary);
+      }
+
+      .sw-nav-link.is-active::after {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffffff;
+        margin-left: 7px;
+      }
+
+      .sw-roll-text {
+        position: relative;
+        display: inline-flex;
+        overflow: hidden;
+        line-height: 1.3em;
+      }
+
+      .sw-roll-char {
+        position: relative;
+        display: inline-block;
+        transition: transform 0.38s var(--ease);
+        transition-delay: calc(var(--i, 0) * 14ms);
+        will-change: transform;
+      }
+
+      .sw-roll-char::after {
+        content: attr(data-char);
+        position: absolute;
+        left: 0;
+        top: 100%;
+        color: #ffffff;
+      }
+
+      .sw-nav-link:hover .sw-roll-char,
+      .sw-pill:hover .sw-roll-char,
+      .sw-back-link:hover .sw-roll-char {
+        transform: translateY(-100%);
+      }
+
+      /* Hero */
+      .sw-page {
+        width: 100%;
+        padding: 0 var(--gutter);
+      }
+
+      .sw-hero {
+        padding: clamp(56px, 8vw, 110px) 0 clamp(44px, 5vw, 72px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sw-hero-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+
+      .sw-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        transition: color 0.25s ease;
+      }
+
+      .sw-back-link:hover {
+        color: #ffffff;
+      }
+
+      .sw-back-link svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s var(--ease);
+      }
+
+      .sw-back-link:hover svg {
+        transform: translateX(-3px);
+      }
+
+      .sw-eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        line-height: 1.2em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      .sw-hero-title-mask {
+        overflow: hidden;
+      }
+
+      .sw-hero-title {
+        margin: 0;
+        padding-bottom: 0.08em;
+        font-family: "Inter Display", sans-serif;
+        font-size: clamp(52px, 9.6vw, 152px);
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        line-height: 1.02em;
+        color: var(--text-primary);
+        transform: translateY(105%);
+        opacity: 0;
+        animation: swSlideUpReveal 0.9s var(--ease) 0.06s forwards;
+      }
+
+      .sw-hero-bottom {
+        margin-top: clamp(28px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 32px;
+        align-items: end;
+      }
+
+      .sw-hero-sub {
+        margin: 0;
+        font-size: clamp(18px, 1.55vw, 22px);
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        line-height: 1.4em;
+        color: var(--text-secondary);
+        max-width: 680px;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: swFadeUp 0.8s var(--ease) 0.2s forwards;
+      }
+
+      .sw-hero-stats {
+        display: flex;
+        justify-content: flex-end;
+        gap: 36px;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: swFadeUp 0.8s var(--ease) 0.28s forwards;
+      }
+
+      .sw-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        text-align: right;
+      }
+
+      .sw-stat-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+      }
+
+      .sw-stat-val {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+      }
+
+      /* Gallery Grid */
+      .sw-gallery-section {
+        padding: clamp(44px, 5vw, 72px) 0 clamp(32px, 4vw, 56px);
+      }
+
+      .sw-gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 2.4vw, 34px);
+      }
+
+      .sw-art-card {
+        position: relative;
+        margin: 0;
+        aspect-ratio: 1 / 1;
+        border-radius: 7px;
+        overflow: hidden;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        cursor: zoom-in;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.75s var(--ease),
+          transform 0.75s var(--ease),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .sw-art-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .sw-art-card.is-wide {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 10;
+      }
+
+      .sw-art-card:hover {
+        border-color: var(--border-hover);
+        box-shadow: 0 30px 76px rgba(0, 0, 0, 0.65);
+      }
+
+      .sw-art-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.65s var(--ease);
+      }
+
+      .sw-art-card:hover .sw-art-media {
+        transform: scale(1.04);
+      }
+
+      .sw-art-hoverbar {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 24px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 17, 0) 0%,
+          rgba(17, 17, 17, 0.82) 100%
+        );
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        pointer-events: none;
+      }
+
+      .sw-art-card:hover .sw-art-hoverbar,
+      .sw-art-card:focus-visible .sw-art-hoverbar {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .sw-art-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sw-art-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.62);
+      }
+
+      .sw-art-label {
+        font-size: 21px;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+      }
+
+      .sw-art-arrow {
+        width: 36px;
+        height: 36px;
+        border-radius: 100%;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+      }
+
+      .sw-art-arrow svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* Fullscreen Lightbox */
+      .sw-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 40px 72px;
+        background: rgba(17, 17, 17, 0.88);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s var(--ease);
+      }
+
+      .sw-lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .sw-lightbox img {
+        max-width: min(86vw, 1180px);
+        max-height: 80vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+        transform: scale(0.96);
+        transition: transform 0.32s var(--ease);
+      }
+
+      .sw-lightbox.is-open img {
+        transform: scale(1);
+      }
+
+      .sw-lightbox-caption {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .sw-lb-btn {
+        position: fixed;
+        width: 44px;
+        height: 44px;
+        border-radius: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #ffffff;
+        font-size: 16px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .sw-lb-btn:hover {
+        background: rgba(255, 255, 255, 0.24);
+        transform: scale(1.06);
+      }
+
+      .sw-lb-close {
+        top: 26px;
+        right: 26px;
+      }
+
+      .sw-lb-prev {
+        left: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .sw-lb-prev:hover {
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .sw-lb-next {
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .sw-lb-next:hover {
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      /* Footer + Cross-Link Card */
+      .sw-footer {
+        padding: 40px var(--gutter) 44px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .sw-footer-cta-card {
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background:
+          radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.08) 0%, rgba(17, 17, 17, 0) 60%),
+          var(--surface);
+        padding: clamp(34px, 4.8vw, 56px) clamp(24px, 4vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-cta-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 620px;
+      }
+
+      .sw-footer-cta-title {
+        margin: 0;
+        font-size: clamp(26px, 3vw, 42px);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.08em;
+      }
+
+      .sw-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 24px;
+        border-radius: 100px;
+        background-color: #ffffff;
+        color: #111111;
+        font-family: "Inter Display", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition: background-color 0.25s ease, transform 0.3s var(--ease);
+      }
+
+      .sw-pill .sw-roll-char::after {
+        color: #111111;
+      }
+
+      .sw-pill:hover {
+        background-color: #e4e4e4;
+        transform: translateY(-1px);
+      }
+
+      .sw-pill svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.3s var(--ease);
+      }
+
+      .sw-pill:hover svg {
+        transform: translate(2px, -2px);
+      }
+
+      .sw-footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .sw-footer-note {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      @keyframes swSlideUpReveal {
+        from {
+          transform: translateY(105%);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes swFadeUp {
+        from {
+          transform: translateY(18px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 1199.98px) {
+        :root {
+          --gutter: 30px;
+        }
+
+        .sw-hero-bottom {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .sw-hero-stats {
+          justify-content: flex-start;
+        }
+
+        .sw-stat {
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 809.98px) {
+        :root {
+          --gutter: 20px;
+        }
+
+        .sw-topbar {
+          grid-template-columns: auto auto;
+          row-gap: 12px;
+          padding: 20px var(--gutter) 14px;
+        }
+
+        .sw-nav-center {
+          grid-column: 1 / -1;
+          order: 3;
+          justify-self: start;
+          gap: 18px;
+          flex-wrap: wrap;
+        }
+
+        .sw-nav-link {
+          font-size: 12px;
+        }
+
+        .sw-gallery-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .sw-art-card.is-wide {
+          aspect-ratio: 1 / 1;
+        }
+
+        .sw-art-hoverbar {
+          opacity: 1;
+          transform: none;
+          padding: 16px 18px;
+        }
+
+        .sw-art-label {
+          font-size: 18px;
+        }
+
+        .sw-lightbox {
+          padding: 24px 16px;
+        }
+
+        .sw-lb-prev,
+        .sw-lb-next {
+          top: auto;
+          bottom: 24px;
+          transform: none;
+        }
+
+        .sw-lb-prev:hover,
+        .sw-lb-next:hover {
+          transform: scale(1.06);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sw-topbar" aria-label="Primary Navigation">
+      <div class="sw-nav-left">
+        <a class="sw-nav-link" href="/" data-roll="Swrnymx7™">Swrnymx7™</a>
+      </div>
+      <nav class="sw-nav-center" aria-label="Sections">
+        <a class="sw-nav-link" href="/" data-roll="Home">Home</a>
+        <a class="sw-nav-link is-active" href="/graphics/" data-roll="Graphics">Graphics</a>
+        <a class="sw-nav-link" href="/projects/" data-roll="Web Apps">Web Apps</a>
+        <a class="sw-nav-link" href="/#about-me" data-roll="About">About</a>
+      </nav>
+      <div class="sw-nav-right">
+        <a class="sw-nav-link" href="/#contact" data-roll="Let's Talk">Let's Talk</a>
+      </div>
+    </header>
+
+    <main class="sw-page">
+      <section class="sw-hero" aria-label="Graphics Archive Overview">
+        <div class="sw-hero-meta-row">
+          <a class="sw-back-link" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span data-roll="Back to Home">Back to Home</span>
+          </a>
+          <p class="sw-eyebrow">Visual Design &amp; Photo Manipulation · ©2025—2026</p>
+        </div>
+
+        <div class="sw-hero-title-mask">
+          <h1 class="sw-hero-title">Graphics</h1>
+        </div>
+
+        <div class="sw-hero-bottom">
+          <p class="sw-hero-sub">
+            The full visual archive — posters, photo manipulations, typography studies, and high-impact graphic compositions crafted alongside my web engineering work.
+          </p>
+          <div class="sw-hero-stats">
+            <div class="sw-stat">
+              <span class="sw-stat-label">Archive</span>
+              <span class="sw-stat-val">17 Pieces</span>
+            </div>
+            <div class="sw-stat">
+              <span class="sw-stat-label">Medium</span>
+              <span class="sw-stat-val">Photoshop · Art Direction</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sw-gallery-section" aria-label="Graphic Design Works">
+        <div class="sw-gallery-grid" id="graphicsGrid"></div>
+      </section>
+    </main>
+
+    <div class="sw-lightbox" id="graphicsLightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+      <button type="button" class="sw-lb-btn sw-lb-close" id="lbClose" aria-label="Close preview">✕</button>
+      <button type="button" class="sw-lb-btn sw-lb-prev" id="lbPrev" aria-label="Previous artwork">←</button>
+      <button type="button" class="sw-lb-btn sw-lb-next" id="lbNext" aria-label="Next artwork">→</button>
+      <img id="lbImg" src="" alt="Artwork preview" />
+      <div class="sw-lightbox-caption" id="lbCaption"></div>
+    </div>
+
+    <footer class="sw-footer">
+      <div class="sw-footer-cta-card">
+        <div class="sw-footer-cta-copy">
+          <p class="sw-eyebrow">Web Engineering &amp; Applied AI</p>
+          <h2 class="sw-footer-cta-title">Explore interactive web apps &amp; applied AI builds.</h2>
+        </div>
+        <a class="sw-pill" href="/projects/">
+          <span data-roll="View Web Apps">View Web Apps</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="sw-footer-bottom">
+        <div class="sw-footer-links">
+          <a class="sw-nav-link" href="/" data-roll="Swrnymx7™">Swrnymx7™</a>
+          <a class="sw-nav-link" href="https://github.com/swrnymxyz" target="_blank" rel="noopener noreferrer" data-roll="GitHub">GitHub</a>
+          <a class="sw-nav-link" href="https://instagram.com/swrnymx7" target="_blank" rel="noopener noreferrer" data-roll="Instagram">Instagram</a>
+          <a class="sw-nav-link" href="https://www.linkedin.com/in/swarnimadh/" target="_blank" rel="noopener noreferrer" data-roll="LinkedIn">LinkedIn</a>
+        </div>
+        <span class="sw-footer-note">©2026 Swrnymx7 · Web Engineer &amp; Graphic Designer</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var ARTWORKS = [
+          { file: "Eye stretched.png", title: "Eye Stretched" },
+          { file: "ronaldo.jpg", title: "Ronaldo" },
+          { file: "Swapnil shadows.png", title: "Swapnil Shadows" },
+          { file: "Manipulation.png", title: "Stranger to the Dark" },
+          { file: "look of love red.png", title: "Look of Love" },
+          { file: "khaikho.jpg", title: "The Hidden Gaze" },
+          { file: "RIDESH 2 GRAPHICS 1.png", title: "Ridesh Graphics" },
+          { file: "q7ADIrFcDFiBzvBe6Rq8xwOsaA.png", title: "The Quiet Storm" },
+          { file: "one.jpg", title: "Nexion 01" },
+          { file: "two.jpg", title: "Nexion 02" },
+          { file: "three.jpg", title: "Nexion 03" },
+          { file: "four.jpg", title: "Nexion 04" },
+          { file: "five.jpg", title: "Nexion 05" },
+          { file: "six.jpg", title: "Nexion 06" },
+          { file: "seven.jpg", title: "Nexion 07" },
+          { file: "Tattoo.png", title: "Veni-Vidi-Vici" },
+          { file: "Eryx.png", title: "Eryx", wide: true }
+        ];
+
+        function escapeHtml(str) {
+          return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function applyRollText() {
+          var nodes = document.querySelectorAll("[data-roll]");
+          for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            var label = el.getAttribute("data-roll");
+            if (!label) continue;
+            el.setAttribute("aria-label", label);
+            el.innerHTML =
+              '<span class="sw-roll-text" aria-hidden="true">' +
+              Array.from(label)
+                .map(function (ch, idx) {
+                  var display = ch === " " ? "&nbsp;" : escapeHtml(ch);
+                  var attr = ch === " " ? "\u00A0" : escapeHtml(ch);
+                  return '<span class="sw-roll-char" style="--i:' + idx + '" data-char="' + attr + '">' + display + "</span>";
+                })
+                .join("") +
+              "</span>";
+          }
+        }
+
+        function pad2(n) {
+          return n < 10 ? "0" + n : String(n);
+        }
+
+        var grid = document.getElementById("graphicsGrid");
+        grid.innerHTML = ARTWORKS.map(function (item, idx) {
+          var src = encodeURI("/images/" + item.file);
+          var cls = "sw-art-card" + (item.wide ? " is-wide" : "");
+          return (
+            '<figure class="' + cls + '" data-idx="' + idx + '" role="button" tabindex="0" aria-label="View ' + escapeHtml(item.title) + '">' +
+              '<img class="sw-art-media" src="' + src + '" alt="' + escapeHtml(item.title) + '" loading="' + (idx < 4 ? "eager" : "lazy") + '" decoding="async" />' +
+              '<figcaption class="sw-art-hoverbar">' +
+                '<div class="sw-art-meta">' +
+                  '<span class="sw-art-num">' + pad2(idx + 1) + ' / ' + pad2(ARTWORKS.length) + '</span>' +
+                  '<span class="sw-art-label">' + escapeHtml(item.title) + '</span>' +
+                '</div>' +
+                '<span class="sw-art-arrow" aria-hidden="true">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>' +
+                '</span>' +
+              '</figcaption>' +
+            '</figure>'
+          );
+        }).join("");
+
+        /* Lightbox with Prev/Next navigation */
+        var lb = document.getElementById("graphicsLightbox");
+        var lbImg = document.getElementById("lbImg");
+        var lbCaption = document.getElementById("lbCaption");
+        var currentIdx = 0;
+
+        function showArtwork(idx) {
+          currentIdx = (idx + ARTWORKS.length) % ARTWORKS.length;
+          var item = ARTWORKS[currentIdx];
+          lbImg.src = encodeURI("/images/" + item.file);
+          lbImg.alt = item.title;
+          lbCaption.textContent = pad2(currentIdx + 1) + " / " + pad2(ARTWORKS.length) + " — " + item.title;
+          lb.classList.add("is-open");
+          document.documentElement.style.overflow = "hidden";
+        }
+
+        function closeLb() {
+          lb.classList.remove("is-open");
+          document.documentElement.style.overflow = "";
+        }
+
+        grid.addEventListener("click", function (e) {
+          var card = e.target && e.target.closest ? e.target.closest(".sw-art-card") : null;
+          if (!card) return;
+          showArtwork(parseInt(card.getAttribute("data-idx"), 10) || 0);
+        });
+
+        grid.addEventListener("keydown", function (e) {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          var card = e.target && e.target.closest ? e.target.closest(".sw-art-card") : null;
+          if (!card) return;
+          e.preventDefault();
+          showArtwork(parseInt(card.getAttribute("data-idx"), 10) || 0);
+        });
+
+        document.getElementById("lbClose").addEventListener("click", closeLb);
+        document.getElementById("lbPrev").addEventListener("click", function () {
+          showArtwork(currentIdx - 1);
+        });
+        document.getElementById("lbNext").addEventListener("click", function () {
+          showArtwork(currentIdx + 1);
+        });
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb) closeLb();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("is-open")) return;
+          if (e.key === "Escape") closeLb();
+          if (e.key === "ArrowLeft") showArtwork(currentIdx - 1);
+          if (e.key === "ArrowRight") showArtwork(currentIdx + 1);
+        });
+
+        /* Scroll Reveals */
+        var cards = document.querySelectorAll(".sw-art-card");
+        if ("IntersectionObserver" in window) {
+          var obs = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  entries[i].target.classList.add("is-visible");
+                  obs.unobserve(entries[i].target);
+                }
+              }
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+          );
+          for (var j = 0; j < cards.length; j++) obs.observe(cards[j]);
+        } else {
+          for (var k = 0; k < cards.length; k++) cards[k].classList.add("is-visible");
+        }
+
+        applyRollText();
+      })();
+    </script>
+  </body>
+</html>

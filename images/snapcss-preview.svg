@@ -40,9 +40,9 @@
     <text x="142" y="105" font-family="'Inter Display', -apple-system, sans-serif" font-weight="600" font-size="16" letter-spacing="-0.02em" fill="#ffffff">SnapCSS</text>
 
     <!-- Applied AI Pill Badge -->
-    <rect x="232" y="86" width="166" height="28" rx="14" fill="#1d1d1d" stroke="#ffffff" stroke-opacity="0.14"/>
-    <circle cx="249" cy="100" r="4" fill="#f5b942"/>
-    <text x="262" y="104" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="0.06em" fill="#cccccc">APPLIED AI · WIP</text>
+    <rect x="232" y="86" width="174" height="28" rx="14" fill="#1d1d1d" stroke="#ffffff" stroke-opacity="0.14"/>
+    <circle cx="249" cy="100" r="4" fill="#52e58a"/>
+    <text x="262" y="104" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="0.06em" fill="#cccccc">APPLIED AI · LIVE</text>
 
     <!-- Right Mode Pills -->
     <rect x="1174" y="84" width="140" height="32" rx="16" fill="#202020" stroke="#ffffff" stroke-opacity="0.12"/>

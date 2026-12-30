@@ -77,60 +77,60 @@ window.SW_WEB_PROJECTS = [
     id: "snapcss",
     number: "02",
     name: "SnapCSS",
-    tagline: "Ongoing applied AI web app that takes any user-provided UI screenshot and extracts clean, structured CSS — including layout rules, spacing, color tokens, and typography.",
+    tagline: "Applied AI web application that analyzes any user-provided UI screenshot via Gemini Vision and extracts clean, editable HTML/CSS with live CodeMirror inspection.",
     year: "2026",
-    category: "Applied AI Web App · Ongoing",
+    category: "Applied AI Web App",
     role: "Applied AI Engineering & Interface Design",
-    status: "In Progress",
+    status: "Live",
     image: "/images/snapcss-preview.svg",
     imageAlt: "SnapCSS applied AI screenshot-to-CSS extraction workspace preview",
-    liveUrl: "",
-    liveDomain: "In Active Development",
+    liveUrl: "https://snapcss-rho.vercel.app/",
+    liveDomain: "snapcss-rho.vercel.app",
     repoUrl: "https://github.com/swrnymxyz/snapCSS",
-    allowEmbedPreview: false,
+    allowEmbedPreview: true,
     stack: [
-      "Applied AI",
-      "Vision-to-CSS",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
-      "React",
-      "Design Tokens",
-      "CSS Architecture"
+      "Google Gemini AI",
+      "CodeMirror 6",
+      "Tailwind CSS 4"
     ],
     documentation: {
       overview: [
-        "SnapCSS is an ongoing applied AI web engineering project designed to eliminate the tedious manual step of translating visual UI references into stylesheets. Users upload or paste a screenshot of an interface component, and SnapCSS parses visual hierarchy, colors, borders, radii, typography, and layout geometry into clean, readable CSS.",
-        "Built from the perspective of a Web Engineer & Graphic Designer, the focus isn't noisy raw code dumps — it's generating maintainable CSS variables and structured rules you can drop straight into real front-end codebases."
+        "SnapCSS is an applied AI web engineering project built to remove the manual friction of translating UI screenshots into clean stylesheets. Users provide a screenshot of any interface or component, and SnapCSS uses multimodal AI analysis to infer layout structure, surfaces, borders, radii, spacing, and typography into clean, inspectable CSS.",
+        "Built from the combined perspective of a Web Engineer & Graphic Designer, it pairs Gemini-powered visual extraction with a real CodeMirror 6 editor so developers can inspect, refine, and copy production-ready styles right in the browser."
       ],
       capabilities: [
         {
-          title: "Screenshot-to-CSS Extraction",
-          detail: "Upload any interface screenshot to infer structural containers, Flexbox/Grid relationships, spacing rhythm, and surface styling automatically."
+          title: "Screenshot-to-CSS Vision Pipeline",
+          detail: "Upload any UI screenshot and let Google Gemini Vision analyze containers, Flexbox/Grid relationships, surface hierarchy, and typography into structured markup and CSS."
         },
         {
-          title: "Design Token & Color Detection",
-          detail: "Extracts primary surfaces, borders, text contrast levels, border radii, and font proportions into reusable CSS custom properties (:root tokens)."
+          title: "In-Browser CodeMirror 6 Editor",
+          detail: "Inspect and refine extracted HTML & CSS directly inside a syntax-highlighted CodeMirror editor built for rapid front-end iteration."
         },
         {
-          title: "Clean, Production-Focused Output",
-          detail: "Prioritizes concise semantic selectors and modular CSS rules over bloated inline styles so developers can inspect, tweak, and copy immediately."
+          title: "Design Token & Surface Precision",
+          detail: "Captures colors, subtle borders, spacing scales, and border radii cleanly so generated styles feel hand-crafted rather than bloated."
         },
         {
-          title: "Active Development Roadmap",
-          detail: "Currently iterating on vision prompt accuracy, live side-by-side preview rendering, and multi-format export (vanilla CSS & Tailwind utilities)."
+          title: "Continuous Applied AI Iteration",
+          detail: "Live on Vercel and actively evolving with improved prompt fidelity, cleaner token extraction, and faster screenshot-to-code workflows."
         }
       ],
       architecture: [
         {
-          label: "Applied AI Pipeline",
-          value: "Multimodal vision analysis pipeline that interprets visual UI screenshots and maps visual properties into structured style definitions."
+          label: "Framework & Runtime",
+          value: "Next.js 16 (App Router) with React 19, TypeScript 5, and Tailwind CSS 4 deployed on Vercel."
         },
         {
-          label: "Front-End Workspace",
-          value: "Interactive split-pane upload and code-inspection interface engineered for fast visual-to-code iteration."
+          label: "Applied AI Engine",
+          value: "Powered by the official @google/genai SDK to process user-uploaded UI screenshots and synthesize structured HTML/CSS output."
         },
         {
-          label: "Current Stage",
-          value: "Ongoing build — repository live on GitHub while core extraction accuracy and live deployment are being finalized."
+          label: "Code Experience",
+          value: "Embedded CodeMirror 6 (@uiw/react-codemirror & @codemirror/lang-html) for responsive syntax highlighting and live editing."
         }
       ]
     }

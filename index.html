@@ -60,6 +60,7 @@
 		var M = {
 			"/": "index.html",
 			"/projects": "projects/index.html",
+			"/graphics": "graphics/index.html",
 			"/projects/beyond-the-screen":
 				"projects/beyond-the-screen/index.html",
 			"/projects/camera-rx": "projects/camera-rx/index.html",
@@ -137,8 +138,6 @@
 			if (
 				label.indexOf("work") === 0 ||
 				text.indexOf("work") === 0 ||
-				label.indexOf("graphics") === 0 ||
-				text.indexOf("graphics") === 0 ||
 				href === "#selected-work"
 			) {
 				return "work";
@@ -7505,7 +7504,83 @@
     transform: translateY(-100%);
   }
 
-  /* End-of-works Web Apps High-Impact Editorial Showcase Card */
+  /* Web & AI Featured Cards inside the Sticky-Scroll Stream */
+  .sw-card.sw-card--web {
+    display: flex;
+    flex-direction: column;
+    width: 58%;
+    aspect-ratio: auto;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    background: #131313;
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .sw-card.sw-card--web:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 34px 86px rgba(0, 0, 0, 0.72);
+  }
+
+  .sw-webcard-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: #161616;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .sw-webcard-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .sw-webcard-domain {
+    color: #888888;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .sw-webcard-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+
+  .sw-webcard-frame .sw-card-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sw-card-sub {
+    display: block;
+    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+    margin-top: 3px;
+  }
+
+  .sw-card-textgroup {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* End-of-works Dual Archive Gateway (Web & AI Projects + Full Graphics Archive) */
   .sw-cards-stream {
     padding-bottom: 12vh;
   }
@@ -7519,72 +7594,94 @@
     pointer-events: auto;
   }
 
-  .sw-webapps-card {
-    position: relative;
-    overflow: hidden;
+  .sw-gateway-grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: clamp(32px, 4.5vw, 64px);
-    padding: clamp(36px, 4.6vw, 64px);
-    border-radius: 7px;
-    background:
-      radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(17, 17, 17, 0) 70%),
-      linear-gradient(135deg, #171717 0%, #121212 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.62);
-    text-decoration: none;
-    color: inherit;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    width: 100%;
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(30px);
     transition:
       opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 85%);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 85%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .sw-webapps-card.is-visible {
+  .sw-gateway-grid.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .sw-webapps-card:hover {
-    border-color: rgba(255, 255, 255, 0.34);
-    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.78);
+  .sw-gateway-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(32px, 3.8vw, 52px);
+    border-radius: 7px;
+    background: linear-gradient(135deg, #161616 0%, #121212 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-copy {
+  .sw-gateway-card--primary {
+    background:
+      radial-gradient(circle at 86% 16%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 42%, rgba(17, 17, 17, 0) 72%),
+      linear-gradient(135deg, #181818 0%, #121212 100%);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .sw-gateway-card--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 85%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sw-gateway-card:hover {
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 36px 100px rgba(0, 0, 0, 0.74);
+    transform: translateY(-3px);
+  }
+
+  .sw-gateway-top,
+  .sw-gateway-bottom {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .sw-gateway-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .sw-webapps-badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 7px 14px;
+    gap: 9px;
+    padding: 7px 13px;
     border-radius: 100px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
     font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
     letter-spacing: 0.05em;
     line-height: 1;
@@ -7599,6 +7696,8 @@
     background: #52e58a;
     box-shadow: 0 0 10px rgba(82, 229, 138, 0.75);
     animation: swPulseDot 2.2s ease-in-out infinite;
+    display: inline-block;
+    flex-shrink: 0;
   }
 
   @keyframes swPulseDot {
@@ -7615,10 +7714,10 @@
   .sw-webapps-heading {
     font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
     font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
-    font-size: clamp(38px, 4.8vw, 72px);
+    font-size: clamp(32px, 3.4vw, 52px);
     font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.96em;
+    letter-spacing: -0.04em;
+    line-height: 1em;
     color: var(--token-401306c8-8be9-4252-941c-0b4569535dd0, #fff);
     margin: 0;
   }
@@ -7626,21 +7725,13 @@
   .sw-webapps-sub {
     font-family: "Inter Display", "Inter Display Placeholder", sans-serif;
     font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on;
-    font-size: clamp(16px, 1.35vw, 20px);
+    font-size: clamp(15.5px, 1.2vw, 18px);
     font-weight: 400;
     letter-spacing: -0.01em;
     line-height: 1.45em;
     color: rgba(255, 255, 255, 0.72);
     margin: 0;
-    max-width: 520px;
-  }
-
-  .sw-webapps-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-top: 6px;
+    max-width: 480px;
   }
 
   .sw-webapps-cta {
@@ -7648,7 +7739,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 15px 26px;
+    padding: 14px 24px;
     border-radius: 100px;
     background-color: #ffffff;
     color: #111111;
@@ -7658,21 +7749,35 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    transition: background-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-card:hover .sw-webapps-cta {
+  .sw-webapps-cta--secondary {
+    background-color: var(--token-ccfbe452-9b9c-4a05-bc99-2aae58a23ceb, #2a2a2a);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .sw-gateway-card:hover .sw-webapps-cta {
     background-color: #e6e6e6;
     transform: translateY(-1px);
+  }
+
+  .sw-gateway-card:hover .sw-webapps-cta--secondary {
+    background-color: var(--token-3c3d5393-278d-44bc-b3b3-5f1a6fe8aafb, #454545);
+    color: #ffffff;
   }
 
   .sw-webapps-cta .sw-roll-char::after {
     color: #111111;
   }
 
+  .sw-webapps-cta--secondary .sw-roll-char::after {
+    color: #ffffff;
+  }
+
   .sw-webapps-meta-tag {
     font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--token-c5ca41be-9ab5-427e-89ad-f05d3da78955, #888);
@@ -7700,7 +7805,7 @@
     color: #fff;
   }
 
-  .sw-webapps-card:hover .sw-roll-char {
+  .sw-gateway-card:hover .sw-roll-char {
     transform: translateY(-100%);
   }
 
@@ -7713,78 +7818,17 @@
     transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .sw-webapps-card:hover .sw-webapps-cta-arrow {
+  .sw-gateway-card:hover .sw-webapps-cta-arrow {
     transform: translate(3px, -3px);
-  }
-
-  /* Right Visual Preview Window inside Showcase Card */
-  .sw-webapps-visual {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    border-radius: 7px;
-    overflow: hidden;
-    background: #0e0e0e;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
-  }
-
-  .sw-webapps-card:hover .sw-webapps-visual {
-    transform: translateY(-4px) scale(1.015);
-    border-color: rgba(255, 255, 255, 0.28);
-  }
-
-  .sw-webapps-visual-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #151515;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: "IBM Plex Mono", "IBM Plex Mono Placeholder", monospace;
-    font-size: 11px;
-    letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.65);
-  }
-
-  .sw-webapps-visual-dots {
-    display: inline-flex;
-    gap: 5px;
-  }
-
-  .sw-webapps-visual-dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.18);
-  }
-
-  .sw-webapps-visual-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #0d0d0d;
-  }
-
-  .sw-webapps-visual-frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .sw-webapps-card:hover .sw-webapps-visual-frame img {
-    transform: scale(1.03);
   }
 
   @media (max-width: 1199.98px) {
     .framer-qBuGw .framer-3bv1hv {
       gap: 28px !important;
+    }
+
+    .sw-card.sw-card--web {
+      width: 68%;
     }
 
     .sw-cards-stream {
@@ -7795,10 +7839,9 @@
       padding: 0 30px 12vh;
     }
 
-    .sw-webapps-card {
+    .sw-gateway-grid {
       grid-template-columns: 1fr;
-      gap: 32px;
-      padding: 36px 32px;
+      gap: 20px;
     }
   }
 
@@ -7815,21 +7858,30 @@
       padding: 0 20px 10vh;
     }
 
-    .sw-webapps-card {
+    .sw-gateway-card {
       padding: 28px 22px;
       gap: 24px;
     }
 
     .sw-webapps-heading {
-      font-size: 36px;
+      font-size: 30px;
     }
 
     .sw-webapps-sub {
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .sw-webapps-cta {
       padding: 13px 22px;
+    }
+
+    .sw-webcard-bar {
+      padding: 10px 14px;
+      font-size: 10.5px;
+    }
+
+    .sw-webcard-domain {
+      display: none;
     }
   }
 
@@ -8398,6 +8450,16 @@
       width: 66% !important;
       max-width: 260px !important;
       aspect-ratio: 1 / 1 !important;
+      align-self: center !important;
+    }
+
+    .sw-card.sw-card--web,
+    .sw-card.sw-card--web.pos-left,
+    .sw-card.sw-card--web.pos-right,
+    .sw-card.sw-card--web.pos-center {
+      width: 100% !important;
+      max-width: 100% !important;
+      aspect-ratio: auto !important;
       align-self: center !important;
     }
 
@@ -25408,23 +25470,29 @@
     var EXTS = [".jpg", ".png", ".jpeg", ".webp"];
 
     var WORKS = [
-      { base: "Eye stretched", defaultExt: ".png", title: "Eye Stretched", pos: "pos-left" },
-      { base: "ronaldo", defaultExt: ".jpg", title: "Ronaldo", pos: "pos-right" },
-      { base: "Swapnil shadows", defaultExt: ".jpg", title: "Swapnil Shadows", pos: "pos-left" },
-      { base: "Manipulation", defaultExt: ".png", title: "Stranger to the Dark", pos: "pos-right" },
-      { base: "look of love red", defaultExt: ".jpg", title: "Look of Love", pos: "pos-left" },
-      { base: "khaikho", defaultExt: ".jpg", title: "The Hidden Gaze", pos: "pos-right" },
-      { base: "RIDESH 2 GRAPHICS 1", defaultExt: ".jpg", title: "Ridesh Graphics", pos: "pos-left" },
-      { base: "q7ADIrFcDFiBzvBe6Rq8xwOsaA", defaultExt: ".png", title: "The Quiet Storm", pos: "pos-right" },
-      { base: "one", defaultExt: ".jpg", title: "Nexion 01", pos: "pos-left" },
-      { base: "two", defaultExt: ".jpg", title: "Nexion 02", pos: "pos-right" },
-      { base: "three", defaultExt: ".jpg", title: "Nexion 03", pos: "pos-left" },
-      { base: "four", defaultExt: ".jpg", title: "Nexion 04", pos: "pos-right" },
-      { base: "five", defaultExt: ".jpg", title: "Nexion 05", pos: "pos-left" },
-      { base: "six", defaultExt: ".jpg", title: "Nexion 06", pos: "pos-right" },
-      { base: "seven", defaultExt: ".jpg", title: "Nexion 07", pos: "pos-left" },
-      { base: "Tattoo", defaultExt: ".png", title: "Veni-Vidi-Vici", pos: "pos-right" },
-      { base: "Eryx", defaultExt: ".png", title: "Eryx", pos: "pos-center" }
+      {
+        type: "web",
+        src: "/images/typespecimen-preview.svg",
+        title: "TypeSpecimen",
+        sub: "Interactive Typography & Pairing Playground",
+        tag: "Web App · Live",
+        domain: "typespecimen.swrnym.xyz",
+        href: "/projects/#project-typespecimen",
+        pos: "pos-left"
+      },
+      {
+        type: "web",
+        src: "/images/snapcss-preview.svg",
+        title: "SnapCSS",
+        sub: "Applied AI Screenshot-to-CSS Workspace",
+        tag: "Applied AI · Live",
+        domain: "snapcss-rho.vercel.app",
+        href: "/projects/#project-snapcss",
+        pos: "pos-right"
+      },
+      { type: "graphic", base: "Eye stretched", defaultExt: ".png", title: "Eye Stretched", sub: "Graphic Design", pos: "pos-left" },
+      { type: "graphic", base: "q7ADIrFcDFiBzvBe6Rq8xwOsaA", defaultExt: ".png", title: "The Quiet Storm", sub: "Graphic Design", pos: "pos-right" },
+      { type: "graphic", base: "Eryx", defaultExt: ".png", title: "Eryx", sub: "Graphic Design", pos: "pos-center" }
     ];
 
     function buildRollText(label) {
@@ -25437,12 +25505,38 @@
 
     function buildPortfolioHTML() {
       var cards = WORKS.map(function (item) {
+        if (item.type === "web") {
+          return (
+            '<a class="sw-card sw-card--web ' + item.pos + '" href="' + item.href + '" data-sw-external-route="true" aria-label="Explore ' + item.title + '">' +
+              '<div class="sw-webcard-bar">' +
+                '<span class="sw-webcard-tag"><span class="sw-webapps-live-dot" aria-hidden="true"></span><span>' + item.tag + '</span></span>' +
+                '<span class="sw-webcard-domain">' + item.domain + ' ↗</span>' +
+              '</div>' +
+              '<div class="sw-webcard-frame">' +
+                '<img class="sw-card-media" src="' + item.src + '" alt="' + item.title + ' preview" decoding="async" />' +
+                '<div class="sw-card-hoverbar">' +
+                  '<div class="sw-card-textgroup">' +
+                    '<span class="sw-card-label">' + item.title + '</span>' +
+                    '<span class="sw-card-sub">' + item.sub + '</span>' +
+                  '</div>' +
+                  '<span class="sw-card-arrow" aria-hidden="true">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
+                  '</span>' +
+                '</div>' +
+              '</div>' +
+            '</a>'
+          );
+        }
+
         var initialSrc = encodeURI("/images/" + item.base + item.defaultExt);
         return (
-          '<figure class="sw-card ' + item.pos + '" role="button" tabindex="0" aria-label="View ' + item.title + '">' +
+          '<figure class="sw-card sw-card--graphic ' + item.pos + '" role="button" tabindex="0" aria-label="View ' + item.title + '">' +
             '<img class="sw-card-media" src="' + initialSrc + '" data-base="' + item.base + '" data-ext-idx="0" alt="' + item.title + '" loading="lazy" />' +
             '<figcaption class="sw-card-hoverbar">' +
-              '<span class="sw-card-label">' + item.title + '</span>' +
+              '<div class="sw-card-textgroup">' +
+                '<span class="sw-card-label">' + item.title + '</span>' +
+                '<span class="sw-card-sub">' + (item.sub || "Visual Work") + '</span>' +
+              '</div>' +
               '<span class="sw-card-arrow" aria-hidden="true">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>' +
               '</span>' +
@@ -25451,36 +25545,46 @@
         );
       }).join("");
 
-      var webAppsCallout =
+      var dualGateway =
         '<div class="sw-webapps-callout" id="web-projects-cta">' +
-          '<a class="sw-webapps-card" href="/projects/" data-sw-external-route="true" aria-label="Explore Web App Projects">' +
-            '<div class="sw-webapps-copy">' +
-              '<span class="sw-webapps-badge">' +
-                '<span class="sw-webapps-live-dot" aria-hidden="true"></span>' +
-                '<span>Web Apps &amp; Applied AI · 02 Projects</span>' +
-              '</span>' +
-              '<h3 class="sw-webapps-heading">Web App<br>Projects</h3>' +
-              '<p class="sw-webapps-sub">Interactive creative tools &amp; applied AI web engineering — featuring TypeSpecimen and SnapCSS, an AI screenshot-to-CSS workspace.</p>' +
-              '<div class="sw-webapps-actions">' +
+          '<div class="sw-gateway-grid">' +
+            '<a class="sw-gateway-card sw-gateway-card--primary" href="/projects/" data-sw-external-route="true" aria-label="Explore Web and Applied AI Projects">' +
+              '<div class="sw-gateway-top">' +
+                '<span class="sw-webapps-badge">' +
+                  '<span class="sw-webapps-live-dot" aria-hidden="true"></span>' +
+                  '<span>Web Apps &amp; Applied AI · 02 Live</span>' +
+                '</span>' +
+                '<h3 class="sw-webapps-heading">Web &amp; AI Projects</h3>' +
+                '<p class="sw-webapps-sub">Full documentation, live interactive previews, and technical architecture for TypeSpecimen, SnapCSS, and upcoming builds.</p>' +
+              '</div>' +
+              '<div class="sw-gateway-bottom">' +
                 '<span class="sw-webapps-cta">' +
                   '<span class="sw-roll-text" aria-hidden="true">' + buildRollText("Explore Web Apps") + '</span>' +
                   '<span class="sw-webapps-cta-arrow" aria-hidden="true">' +
                     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
                   '</span>' +
                 '</span>' +
-                '<span class="sw-webapps-meta-tag">TypeSpecimen · SnapCSS (In Progress)</span>' +
+                '<span class="sw-webapps-meta-tag">Docs · Live Preview · Code</span>' +
               '</div>' +
-            '</div>' +
-            '<div class="sw-webapps-visual" aria-hidden="true">' +
-              '<div class="sw-webapps-visual-bar">' +
-                '<span class="sw-webapps-visual-dots"><span></span><span></span><span></span></span>' +
-                '<span>typespecimen.swrnym.xyz ↗</span>' +
+            '</a>' +
+            '<a class="sw-gateway-card" href="/graphics/" data-sw-external-route="true" aria-label="View Full Graphics Archive">' +
+              '<div class="sw-gateway-top">' +
+                '<span class="sw-webapps-badge">' +
+                  '<span>Visual Design · 17 Works</span>' +
+                '</span>' +
+                '<h3 class="sw-webapps-heading">Graphics Archive</h3>' +
+                '<p class="sw-webapps-sub">Browse all 17 posters, photo manipulations, and visual compositions in fullscreen.</p>' +
               '</div>' +
-              '<div class="sw-webapps-visual-frame">' +
-                '<img src="/images/typespecimen-preview.svg" alt="" decoding="async" />' +
+              '<div class="sw-gateway-bottom">' +
+                '<span class="sw-webapps-cta sw-webapps-cta--secondary">' +
+                  '<span class="sw-roll-text" aria-hidden="true">' + buildRollText("View All Graphics") + '</span>' +
+                  '<span class="sw-webapps-cta-arrow" aria-hidden="true">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10" /></svg>' +
+                  '</span>' +
+                '</span>' +
               '</div>' +
-            '</div>' +
-          '</a>' +
+            '</a>' +
+          '</div>' +
         '</div>';
 
       return (
@@ -25489,12 +25593,12 @@
             '<div class="sw-sticky-inner">' +
               '<h2 class="sw-sticky-title">Selected Works</h2>' +
               '<div class="sw-sticky-meta">' +
-                '<p class="sw-sticky-sub">Showcasing works of years ©2025—2026</p>' +
+                '<p class="sw-sticky-sub">Web Apps, Applied AI &amp; Visuals · ©2025—2026</p>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="sw-cards-stream">' + cards + '</div>' +
-          webAppsCallout +
+          dualGateway +
         '</section>'
       );
     }
@@ -25543,7 +25647,7 @@
       if (!section || section.dataset.swBound) return;
       section.dataset.swBound = "1";
 
-      var imgs = section.querySelectorAll(".sw-card-media");
+      var imgs = section.querySelectorAll(".sw-card--graphic .sw-card-media");
       for (var i = 0; i < imgs.length; i++) {
         (function (img) {
           img.addEventListener("error", function () {
@@ -25555,27 +25659,27 @@
         })(imgs[i]);
       }
 
-      var calloutCard = section.querySelector(".sw-webapps-card");
-      if (calloutCard) {
+      var gatewayGrid = section.querySelector(".sw-gateway-grid");
+      if (gatewayGrid) {
         if ("IntersectionObserver" in window) {
           var revealObs = new IntersectionObserver(function (entries) {
             for (var k = 0; k < entries.length; k++) {
               if (entries[k].isIntersecting) {
-                calloutCard.classList.add("is-visible");
+                gatewayGrid.classList.add("is-visible");
                 revealObs.disconnect();
                 break;
               }
             }
           }, { threshold: 0.12 });
-          revealObs.observe(calloutCard);
+          revealObs.observe(gatewayGrid);
         } else {
-          calloutCard.classList.add("is-visible");
+          gatewayGrid.classList.add("is-visible");
         }
       }
 
-      // Capture-phase handler blocks any link navigation and opens the image viewer instead
+      // Open fullscreen lightbox ONLY for graphic cards; let Web & AI cards navigate cleanly
       section.addEventListener("click", function (e) {
-        var card = e.target && e.target.closest ? e.target.closest(".sw-card") : null;
+        var card = e.target && e.target.closest ? e.target.closest(".sw-card--graphic") : null;
         if (!card) return;
         e.preventDefault();
         e.stopPropagation();
@@ -25584,7 +25688,7 @@
 
       section.addEventListener("keydown", function (e) {
         if (e.key !== "Enter" && e.key !== " ") return;
-        var card = e.target && e.target.closest ? e.target.closest(".sw-card") : null;
+        var card = e.target && e.target.closest ? e.target.closest(".sw-card--graphic") : null;
         if (!card) return;
         e.preventDefault();
         openLightboxFromCard(card);
@@ -25978,8 +26082,18 @@
 
         if (workLink) {
           patchSplitTextElement(workLink, "Graphics");
-          if (workLink.getAttribute("href") !== "#selected-work") {
-            workLink.setAttribute("href", "#selected-work");
+          workLink.setAttribute("data-sw-external-route", "true");
+          if (workLink.getAttribute("href") !== "/graphics/") {
+            workLink.setAttribute("href", "/graphics/");
+          }
+          if (!workLink.dataset.swGraphicsBound) {
+            workLink.dataset.swGraphicsBound = "1";
+            workLink.addEventListener("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              e.stopImmediatePropagation();
+              window.location.href = "/graphics/";
+            }, true);
           }
         }
 
